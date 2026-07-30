@@ -2,6 +2,8 @@
 
 Curated static deployment of REN Lab Medical and Surgical AI project pages.
 
+**Live site:** https://lofrienger.github.io/renlab-project-homepages/
+
 ## Published routes
 
 - `/` — project overview
