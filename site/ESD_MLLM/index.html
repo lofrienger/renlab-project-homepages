@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ESD-MLLM is a patient-wise dataset and benchmark for hierarchical multimodal understanding of endoscopic submucosal dissection.">
+  <title>ESD-MLLM Benchmark</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="ESD-MLLM home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>ESD-MLLM</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Open navigation</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="#motivation">Motivation</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#results">Results</a>
+        <a href="#cases">Cases</a>
+        <a href="#responsibility">Scope</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero section">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Dataset &amp; benchmark · Manuscript in preparation</p>
+          <h1>Teach multimodal models to read an <em>ESD procedure</em>—not just a frame.</h1>
+          <p class="hero-lede">
+            ESD-MLLM organizes endoscopic submucosal dissection into a patient-wise,
+            hierarchical benchmark spanning visual recognition, spatial localization,
+            clip understanding, temporal grounding, and anticipation.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#benchmark">Explore the benchmark</a>
+            <a class="button button-secondary" href="#results">View core results</a>
+          </div>
+          <p class="target-note">REN Lab project · Target venue: <em>npj Digital Surgery</em></p>
+        </div>
+
+        <div class="hero-visual">
+          <button class="image-button" type="button" data-lightbox="public/assets/web/hierarchy.jpg" data-caption="The ESD-MLLM hierarchy: from endoscopic video to frame-, clip-, temporal-, and spatial-level tasks.">
+            <img src="public/assets/web/hierarchy.jpg" alt="Illustration of the hierarchical ESD multimodal benchmark" width="1200" height="1200">
+            <span class="expand-label">View hierarchy <span aria-hidden="true">↗</span></span>
+          </button>
+          <div class="floating-note">
+            <strong>5 capability families</strong>
+            <span>one patient-wise protocol</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-grid" aria-label="Dataset at a glance">
+        <div class="stat"><strong>22</strong><span>patients</span></div>
+        <div class="stat"><strong>27</strong><span>video segments</span></div>
+        <div class="stat"><strong>16</strong><span>benchmark tasks</span></div>
+        <div class="stat"><strong>9,475</strong><span>test questions</span></div>
+      </div>
+    </section>
+
+    <section id="motivation" class="section section-tint">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="kicker">Why this benchmark</p>
+          <h2>A procedure unfolds across space, time, and clinical intent.</h2>
+        </div>
+        <p>
+          A single still image can show what is visible now. Understanding an intervention
+          also requires knowing where an event begins, what changed across a clip, and what
+          is likely to happen next.
+        </p>
+      </div>
+
+      <div class="motivation-grid">
+        <figure class="motivation-image">
+          <img src="public/assets/web/motivation.jpg" alt="Stylized illustration of endoscopic submucosal dissection" loading="lazy" width="1200" height="1200">
+        </figure>
+        <div class="question-stack">
+          <article>
+            <span>01 · Perception</span>
+            <h3>What is happening now?</h3>
+            <p>Recognize bleeding risk, procedural phase, hemostasis management, and visible instruments.</p>
+          </article>
+          <article>
+            <span>02 · Grounding</span>
+            <h3>Where and when did it begin?</h3>
+            <p>Localize a bleeding source and identify the onset second of an event in a short clip.</p>
+          </article>
+          <article>
+            <span>03 · Anticipation</span>
+            <h3>What may happen next?</h3>
+            <p>Predict short-horizon changes in risk, phase, and target-instrument appearance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmark" class="section">
+      <div class="section-heading">
+        <p class="kicker">A hierarchical test bed</p>
+        <h2>Five views of procedural understanding.</h2>
+        <p>Select a capability to see its input, question, and expected output.</p>
+      </div>
+
+      <div class="task-explorer">
+        <div class="task-tabs" role="tablist" aria-label="Benchmark capabilities">
+          <button class="task-tab is-active" type="button" role="tab" aria-selected="true" data-task="frame">Frame</button>
+          <button class="task-tab" type="button" role="tab" aria-selected="false" data-task="point">Point</button>
+          <button class="task-tab" type="button" role="tab" aria-selected="false" data-task="clip">Clip</button>
+          <button class="task-tab" type="button" role="tab" aria-selected="false" data-task="ground">Grounding</button>
+          <button class="task-tab" type="button" role="tab" aria-selected="false" data-task="anticipate">Anticipation</button>
+        </div>
+
+        <div class="task-panel" aria-live="polite">
+          <div class="task-number" id="task-number">01</div>
+          <div class="task-panel-copy">
+            <p class="task-type" id="task-type">Single-frame recognition</p>
+            <h3 id="task-title">Read the current surgical scene.</h3>
+            <p id="task-description">Classify bleeding risk, six coarse procedural phases, four hemostasis-management categories, and three target instruments.</p>
+            <div class="prompt-box">
+              <span>Example question</span>
+              <p id="task-prompt">“Which surgical instruments are visible in this frame?”</p>
+              <code id="task-output">Output: one or more canonical instrument labels, or None</code>
+            </div>
+          </div>
+          <div class="task-input">
+            <span>Input</span>
+            <strong id="task-input">1 frame</strong>
+            <small id="task-time">sampled at 1 FPS</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="protocol-strip">
+        <article>
+          <span>Split</span>
+          <strong>18 train · 4 test patients</strong>
+          <p>No patient appears in both partitions.</p>
+        </article>
+        <article>
+          <span>Sampling</span>
+          <strong>1 frame per second</strong>
+          <p>Temporal claims are second-level, not frame-accurate.</p>
+        </article>
+        <article>
+          <span>Prompts</span>
+          <strong>5 deterministic variants</strong>
+          <p>The same frozen sample–prompt mapping is used for every model.</p>
+        </article>
+        <article>
+          <span>Scale</span>
+          <strong>43,371 · 9,475 rows</strong>
+          <p>Official capped train and test exports.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="construction-grid">
+        <div>
+          <p class="kicker kicker-light">From video to benchmark</p>
+          <h2>Traceable data construction, bounded claims.</h2>
+          <p class="dark-lede">
+            The validated manifest contains 57,003 sampled frame rows, including 55,388
+            labeled rows and 629 exact-overlap bleeding-point samples. Task-aware filters
+            create balanced, capped exports without mixing patients across train and test.
+          </p>
+        </div>
+        <ol class="pipeline">
+          <li><span>01</span><div><strong>Sample</strong><small>30 FPS source video → 1 FPS analysis frames</small></div></li>
+          <li><span>02</span><div><strong>Align</strong><small>phase, risk, action, instrument, and point annotations</small></div></li>
+          <li><span>03</span><div><strong>Compose</strong><small>frame and five-second temporal questions</small></div></li>
+          <li><span>04</span><div><strong>Freeze</strong><small>patient split, task metrics, and prompt variants</small></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="results" class="section">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="kicker">Core benchmark</p>
+          <h2>Domain adaptation changes the picture.</h2>
+        </div>
+        <p>
+          Four protocol-aligned conditions compare zero-shot inference with seed-42 LoRA
+          adaptation. Values below are descriptive: the test cohort contains four patients.
+        </p>
+      </div>
+
+      <div class="results-controls" aria-label="Choose model family">
+        <button class="model-choice is-active" type="button" data-model="qwen3">Qwen3-VL-4B</button>
+        <button class="model-choice" type="button" data-model="qwen25">Qwen2.5-VL-7B</button>
+      </div>
+
+      <div class="results-grid">
+        <div class="headline-result">
+          <p>Protocol-aligned stable macro</p>
+          <div class="score-pair">
+            <div>
+              <span>Zero-shot</span>
+              <strong id="zs-score">0.329</strong>
+              <small id="zs-interval">95% descriptive interval 0.292–0.347</small>
+            </div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="adapted">
+              <span>LoRA</span>
+              <strong id="lora-score">0.577</strong>
+              <small id="lora-interval">95% descriptive interval 0.486–0.646</small>
+            </div>
+          </div>
+          <div class="delta-pill">paired improvement <strong id="delta-score">+0.248</strong></div>
+          <p class="delta-note" id="delta-interval">descriptive interval +0.168 to +0.321</p>
+
+          <div class="baseline-note">
+            <span>Context</span>
+            <p>Majority/constant baseline: <strong>0.215</strong> · Uniform-random mean: <strong>0.297</strong></p>
+          </div>
+        </div>
+
+        <div class="metric-chart" aria-label="Selected task metrics">
+          <div class="chart-legend"><span class="legend-zs">Zero-shot</span><span class="legend-lora">LoRA</span></div>
+
+          <div class="metric-row">
+            <div class="metric-label"><strong>Phase recognition</strong><span>macro-F1</span></div>
+            <div class="bar-pair">
+              <div class="bar-track"><span class="bar zs" data-metric="phase-zs" style="--value:15.2%"><b>0.152</b></span></div>
+              <div class="bar-track"><span class="bar lora" data-metric="phase-lora" style="--value:55.8%"><b>0.558</b></span></div>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-label"><strong>Instrument recognition</strong><span>micro-F1</span></div>
+            <div class="bar-pair">
+              <div class="bar-track"><span class="bar zs" data-metric="instrument-zs" style="--value:30%"><b>0.300</b></span></div>
+              <div class="bar-track"><span class="bar lora" data-metric="instrument-lora" style="--value:75.1%"><b>0.751</b></span></div>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-label"><strong>Instrument grounding</strong><span>exact-second accuracy</span></div>
+            <div class="bar-pair">
+              <div class="bar-track"><span class="bar zs" data-metric="grounding-zs" style="--value:54.4%"><b>0.544</b></span></div>
+              <div class="bar-track"><span class="bar lora" data-metric="grounding-lora" style="--value:69.1%"><b>0.691</b></span></div>
+            </div>
+          </div>
+
+          <div class="metric-row">
+            <div class="metric-label"><strong>Bleeding-point localization</strong><span>patient-macro PCK@50</span></div>
+            <div class="bar-pair">
+              <div class="bar-track"><span class="bar zs" data-metric="point-zs" style="--value:9.1%"><b>0.091</b></span></div>
+              <div class="bar-track"><span class="bar lora" data-metric="point-lora" style="--value:22.3%"><b>0.223</b></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="results-footnote">
+        Descriptive patient-cluster intervals retain all samples from each resampled patient.
+        With four test patients and one LoRA seed, they are not used for hypothesis testing or superiority claims.
+      </p>
+    </section>
+
+    <section id="cases" class="section section-tint">
+      <div class="section-heading split-heading">
+        <div>
+          <p class="kicker">Inside the data</p>
+          <h2>One clinical scene, several questions.</h2>
+        </div>
+        <p>
+          De-identified endoscopic frames become closed-set recognition, localization, and
+          temporal reasoning items. Select any frame to inspect it.
+        </p>
+      </div>
+
+      <div class="case-grid">
+        <button class="case-card image-button" type="button" data-lightbox="public/assets/web/case-01.jpg" data-caption="Example ESD frame used to construct phase, risk, instrument, and management questions.">
+          <img src="public/assets/web/case-01.jpg" alt="De-identified ESD endoscopy frame example one" loading="lazy" width="900" height="784">
+          <span><b>Frame recognition</b><small>phase · risk · instrument</small></span>
+        </button>
+        <button class="case-card image-button" type="button" data-lightbox="public/assets/web/case-02.jpg" data-caption="Example single-frame bleeding-risk question.">
+          <img src="public/assets/web/case-02.jpg" alt="De-identified ESD endoscopy frame example two" loading="lazy" width="900" height="784">
+          <span><b>Clinical state</b><small>current bleeding risk</small></span>
+        </button>
+        <button class="case-card image-button" type="button" data-lightbox="public/assets/web/case-03.jpg" data-caption="Example frame contributing to procedural-phase and instrument-recognition tasks.">
+          <img src="public/assets/web/case-03.jpg" alt="De-identified ESD endoscopy frame example three" loading="lazy" width="900" height="784">
+          <span><b>Scene semantics</b><small>phase · visible tools</small></span>
+        </button>
+        <button class="case-card image-button" type="button" data-lightbox="public/assets/web/case-04.jpg" data-caption="A sampled frame from a five-second clip used for current understanding and temporal reasoning.">
+          <img src="public/assets/web/case-04.jpg" alt="De-identified ESD endoscopy frame example four" loading="lazy" width="900" height="784">
+          <span><b>Temporal context</b><small>one frame within a 5-second clip</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section id="responsibility" class="section">
+      <div class="scope-card">
+        <div>
+          <p class="kicker">Responsible scope</p>
+          <h2>A research benchmark, not a deployment claim.</h2>
+        </div>
+        <div class="scope-list">
+          <p><span>01</span><b>Single-center evidence</b> The current cohort contains 22 patients; external validation is not yet available.</p>
+          <p><span>02</span><b>Limited uncertainty</b> The test set contains four patients and adaptation currently uses one seed.</p>
+          <p><span>03</span><b>Second-level time</b> Annotations are sampled at 1 FPS, so temporal claims are not frame-accurate.</p>
+          <p><span>04</span><b>Governance in progress</b> Ethics reporting, controlled-access planning, annotation QC, and release documentation remain manuscript-readiness priorities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing">
+      <p class="kicker">Working project</p>
+      <h2>Building a more complete language for surgical video understanding.</h2>
+      <p>ESD-MLLM is under active research preparation at REN Lab. Public paper, code, and data links will be added after the release plan is finalized.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">E</span><span>ESD-MLLM</span></a>
+      <p>Hierarchical multimodal understanding for endoscopic submucosal dissection.</p>
+    </div>
+    <div class="footer-meta">
+      <p>REN Lab · Research in progress</p>
+      <p>Last updated · July 2026</p>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Image preview">
+    <button class="lightbox-close" type="button" aria-label="Close image preview">×</button>
+    <img alt="">
+    <p></p>
+  </dialog>
+</body>
+</html>

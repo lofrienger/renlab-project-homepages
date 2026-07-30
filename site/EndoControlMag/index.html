@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="EndoControlMag is a training-free framework for robust, vessel-focused motion magnification in dynamic endoscopic surgery."
+    />
+    <meta
+      name="keywords"
+      content="surgical AI, endoscopic video, motion magnification, vascular motion, medical AI"
+    />
+    <meta property="og:title" content="EndoControlMag" />
+    <meta
+      property="og:description"
+      content="Robust endoscopic vascular motion magnification with periodic reference resetting and hierarchical tissue-aware dual-mask control."
+    />
+    <title>EndoControlMag — Endoscopic Vascular Motion Magnification</title>
+    <link rel="icon" href="public/favicon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="wordmark" href="#top" aria-label="EndoControlMag home">
+          EndoControlMag
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="#overview">Overview</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#citation">Citation</a>
+        </nav>
+        <a
+          class="topbar-link"
+          href="https://github.com/cho-haz/EndoControlMag"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero page-width">
+        <div class="venue-line">
+          <span>Advanced Engineering Informatics</span>
+          <span>Volume 72 · Article 104505 · 2026</span>
+        </div>
+
+        <h1>EndoControlMag</h1>
+        <p class="paper-title">
+          Robust Endoscopic Vascular Motion Magnification with Periodic
+          Reference Resetting and Hierarchical Tissue-aware Dual-Mask Control
+        </p>
+
+        <div class="authors" aria-label="Paper authors">
+          <span aria-label="An Wang, equal contribution">An Wang<sup>*</sup></span>
+          <span aria-label="Rulin Zhou, equal contribution">Rulin Zhou<sup>*</sup></span>
+          <span aria-label="Mengya Xu, equal contribution">Mengya Xu<sup>*</sup></span>
+          <span>Yiru Ye</span>
+          <span>Longfei Gou</span>
+          <span>Yiting Chang</span>
+          <span>Hao Chen</span>
+          <span>Chwee Ming Lim</span>
+          <span>Jiankun Wang</span>
+          <a href="http://www.labren.org/mm/" target="_blank" rel="noreferrer">
+            Hongliang Ren<sup>†</sup>
+          </a>
+        </div>
+        <p class="author-note">
+          <sup>*</sup> Equal contribution &nbsp;&nbsp;
+          <sup>†</sup> Corresponding author
+        </p>
+
+        <p class="affiliation-line">
+          The Chinese University of Hong Kong · CUHK Shenzhen Research Institute
+          · Clinical and engineering collaborators
+        </p>
+
+        <div class="link-row">
+          <a
+            class="project-link project-link-primary"
+            href="public/assets/paper/endocontrolmag.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="link-icon">PDF</span>
+            Paper
+          </a>
+          <a
+            class="project-link"
+            href="https://arxiv.org/abs/2507.15292"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="link-icon">α</span>
+            arXiv
+          </a>
+          <a
+            class="project-link"
+            href="https://github.com/cho-haz/EndoControlMag"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="link-icon">&lt;/&gt;</span>
+            Code
+          </a>
+          <a
+            class="project-link"
+            href="https://doi.org/10.1016/j.aei.2026.104505"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="link-icon">DOI</span>
+            Publisher
+          </a>
+        </div>
+      </section>
+
+      <section class="hero-demo page-width" aria-labelledby="hero-demo-title">
+        <div class="section-label-row">
+          <div>
+            <p class="section-overline">Quick preview</p>
+            <h2 id="hero-demo-title">Reveal vascular motion. Preserve the scene.</h2>
+          </div>
+          <p>
+            Selective ×4 magnification on laparoscopic cholecystectomy footage.
+            Both videos are synchronized.
+          </p>
+        </div>
+
+        <div class="compare-shell hero-compare" data-sync-pair>
+          <figure>
+            <figcaption>
+              <span>Input</span>
+              Original endoscopic video
+            </figcaption>
+            <video autoplay muted loop playsinline preload="auto">
+              <source
+                src="public/assets/media/lc-original.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </figure>
+          <figure class="ours-frame">
+            <figcaption>
+              <span>Ours · ×4</span>
+              EndoControlMag
+            </figcaption>
+            <video autoplay muted loop playsinline preload="auto">
+              <source
+                src="public/assets/media/lc-endocontrolmag.mp4"
+                type="video/mp4"
+              />
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section class="facts page-width" aria-label="Project highlights">
+        <article>
+          <strong>24</strong>
+          <span>Endoscopic videos</span>
+        </article>
+        <article>
+          <strong>4</strong>
+          <span>Surgical procedures</span>
+        </article>
+        <article>
+          <strong>4</strong>
+          <span>Challenge categories</span>
+        </article>
+        <article>
+          <strong>0</strong>
+          <span>Task-specific training</span>
+        </article>
+      </section>
+
+      <section class="tldr" id="overview">
+        <div class="page-width tldr-inner">
+          <p class="section-overline">TL;DR</p>
+          <p class="tldr-copy">
+            EndoControlMag makes subtle vascular pulsations visible in dynamic
+            surgical videos while keeping surrounding tissue stable—even
+            through occlusion, deformation, instrument motion, and view change.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section page-width abstract-section">
+        <div class="section-heading">
+          <p class="section-overline">Abstract</p>
+          <h2>Motion magnification built for real surgical scenes.</h2>
+        </div>
+        <div class="abstract-copy">
+          <p>
+            Accurate visualization of subtle vascular dynamics is a
+            knowledge-intensive challenge in minimally invasive surgery.
+            Conventional imaging systems struggle to reveal these imperceptible
+            motions amidst camera movement, tissue deformation, and instrument
+            occlusion.
+          </p>
+          <p>
+            EndoControlMag is a training-free Lagrangian framework that applies
+            mask-conditioned magnification to target vessels while preserving
+            surrounding tissue. Periodic Reference Resetting limits temporal
+            drift, while Hierarchical Tissue-aware Magnification maintains
+            spatial control with tracked inner masks and adaptively softened
+            outer masks.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section page-width" id="method">
+        <div class="section-heading centered-heading">
+          <p class="section-overline">Method</p>
+          <h2>Temporal stability meets tissue-aware control.</h2>
+          <p class="section-intro">
+            Two complementary mechanisms address the temporal and spatial
+            failure modes of endoscopic motion magnification.
+          </p>
+        </div>
+
+        <figure class="method-figure">
+          <img
+            src="public/assets/graphical-abstract.png"
+            alt="Graphical abstract showing the EndoControlMag framework"
+          />
+          <figcaption>
+            EndoControlMag combines Periodic Reference Resetting and
+            Hierarchical Tissue-aware Magnification in a training-free pipeline.
+          </figcaption>
+        </figure>
+
+        <div class="method-cards">
+          <article>
+            <span class="method-index">01</span>
+            <div>
+              <p class="card-kicker">Temporal consistency</p>
+              <h3>Periodic Reference Resetting</h3>
+              <p>
+                The input video is divided into short overlapping clips. Each
+                clip receives an updated reference frame, preventing error
+                accumulation without introducing abrupt temporal transitions.
+              </p>
+            </div>
+          </article>
+          <article>
+            <span class="method-index">02</span>
+            <div>
+              <p class="card-kicker">Spatial selectivity</p>
+              <h3>Hierarchical Tissue-aware Magnification</h3>
+              <p>
+                A pretrained tracker follows the vessel core while motion- or
+                distance-based softening controls amplification across nearby
+                deformable tissue.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="results-section" id="results">
+        <div class="page-width">
+          <div class="section-heading centered-heading">
+            <p class="section-overline">Qualitative results</p>
+            <h2>One framework across four surgical procedures.</h2>
+            <p class="section-intro">
+              Switch procedures to compare the original footage with
+              EndoControlMag. The paired videos remain synchronized.
+            </p>
+          </div>
+
+          <div class="procedure-tabs" role="tablist" aria-label="Surgical procedure">
+            <button
+              class="procedure-tab active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-name="Laparoscopic Cholecystectomy"
+              data-short="LC"
+              data-original="public/assets/media/lc-original.mp4"
+              data-result="public/assets/media/lc-endocontrolmag.mp4"
+            >
+              <span>LC</span>
+              Cholecystectomy
+            </button>
+            <button
+              class="procedure-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-name="Laparoscopic Distal Gastrectomy"
+              data-short="LDG"
+              data-original="public/assets/media/ldg-original.mp4"
+              data-result="public/assets/media/ldg-endocontrolmag.mp4"
+            >
+              <span>LDG</span>
+              Distal gastrectomy
+            </button>
+            <button
+              class="procedure-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-name="Laparoscopic Roux-en-Y Gastric Bypass"
+              data-short="LRYGB"
+              data-original="public/assets/media/lrygb-original.mp4"
+              data-result="public/assets/media/lrygb-endocontrolmag.mp4"
+            >
+              <span>LRYGB</span>
+              Gastric bypass
+            </button>
+            <button
+              class="procedure-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-name="Robot-assisted Radical Prostatectomy"
+              data-short="RARP"
+              data-original="public/assets/media/rarp-original.mp4"
+              data-result="public/assets/media/rarp-endocontrolmag.mp4"
+            >
+              <span>RARP</span>
+              Prostatectomy
+            </button>
+          </div>
+
+          <article class="procedure-viewer" role="tabpanel">
+            <div class="viewer-title">
+              <div>
+                <span id="procedure-short">LC</span>
+                <h3 id="procedure-name">Laparoscopic Cholecystectomy</h3>
+              </div>
+              <p>Magnification factor <strong>×4</strong></p>
+            </div>
+            <div class="compare-shell" data-sync-pair>
+              <figure>
+                <figcaption>
+                  <span>Input</span>
+                  Original
+                </figcaption>
+                <video
+                  id="procedure-original"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                >
+                  <source
+                    src="public/assets/media/lc-original.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </figure>
+              <figure class="ours-frame">
+                <figcaption>
+                  <span>Ours</span>
+                  EndoControlMag
+                </figcaption>
+                <video
+                  id="procedure-result"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                >
+                  <source
+                    src="public/assets/media/lc-endocontrolmag.mp4"
+                    type="video/mp4"
+                  />
+                </video>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="content-section page-width factor-section">
+        <div class="section-label-row">
+          <div>
+            <p class="section-overline">Controllable magnification</p>
+            <h2>From subtle enhancement to close inspection.</h2>
+          </div>
+          <p>
+            A continuous range of magnification factors supports different
+            clinical viewing needs.
+          </p>
+        </div>
+
+        <div class="factor-grid">
+          <figure>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="public/assets/media/factor-2.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>×2</strong><span>Subtle</span></figcaption>
+          </figure>
+          <figure>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="public/assets/media/factor-4.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>×4</strong><span>Default</span></figcaption>
+          </figure>
+          <figure>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="public/assets/media/factor-8.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>×8</strong><span>Enhanced</span></figcaption>
+          </figure>
+          <figure>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="public/assets/media/factor-16.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>×16</strong><span>Strong</span></figcaption>
+          </figure>
+          <figure>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="public/assets/media/factor-32.mp4" type="video/mp4" />
+            </video>
+            <figcaption><strong>×32</strong><span>Extreme</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="challenge-section">
+        <div class="page-width">
+          <div class="section-heading centered-heading">
+            <p class="section-overline">Challenging scenarios</p>
+            <h2>Robust when the surgical scene changes.</h2>
+            <p class="section-intro">
+              EndoControlMag maintains vessel localization and smooth
+              magnification across four realistic sources of disruption.
+            </p>
+          </div>
+
+          <div class="challenge-grid">
+            <article>
+              <div class="challenge-title">
+                <span>01</span>
+                <div>
+                  <h3>Occlusion</h3>
+                  <p>Temporary coverage by surgical gauze or instruments.</p>
+                </div>
+              </div>
+              <div class="mini-compare" data-sync-pair>
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata">
+                    <source
+                      src="public/assets/media/challenge-occlusion-original.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <figcaption>Original</figcaption>
+                </figure>
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata">
+                    <source
+                      src="public/assets/media/challenge-occlusion.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <figcaption>EndoControlMag</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <article>
+              <div class="challenge-title">
+                <span>02</span>
+                <div>
+                  <h3>Tool disturbance</h3>
+                  <p>Strong local motion caused by instrument interaction.</p>
+                </div>
+              </div>
+              <div class="mini-compare" data-sync-pair>
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata">
+                    <source
+                      src="public/assets/media/challenge-tool-original.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <figcaption>Original</figcaption>
+                </figure>
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata">
+                    <source
+                      src="public/assets/media/challenge-tool.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <figcaption>EndoControlMag</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <article>
+              <div class="challenge-title">
+                <span>03</span>
+                <div>
+                  <h3>Vessel deformation</h3>
+                  <p>Non-rigid tissue stretching changes vessel appearance.</p>
+                </div>
+              </div>
+              <div class="mini-compare" data-sync-pair>
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata">
+                    <source
+                      src="public/assets/media/challenge-deformation-original.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <figcaption>Original</figcaption>
+                </figure>
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata">
+                    <source
+                      src="public/assets/media/challenge-deformation.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <figcaption>EndoControlMag</figcaption>
+                </figure>
+              </div>
+            </article>
+
+            <article>
+              <div class="challenge-title">
+                <span>04</span>
+                <div>
+                  <h3>View change</h3>
+                  <p>Large camera movement and temporary vessel disappearance.</p>
+                </div>
+              </div>
+              <div class="mini-compare" data-sync-pair>
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata">
+                    <source
+                      src="public/assets/media/challenge-view-original.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <figcaption>Original</figcaption>
+                </figure>
+                <figure>
+                  <video autoplay muted loop playsinline preload="metadata">
+                    <source
+                      src="public/assets/media/challenge-view.mp4"
+                      type="video/mp4"
+                    />
+                  </video>
+                  <figcaption>EndoControlMag</figcaption>
+                </figure>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section page-width evaluation-section">
+        <div class="section-heading">
+          <p class="section-overline">Evaluation</p>
+          <h2>Measured for accuracy, quality, and clinical usefulness.</h2>
+        </div>
+        <div class="evaluation-grid">
+          <article>
+            <span>01</span>
+            <h3>Image quality</h3>
+            <p>
+              SSIM, PSNR, and MUSIQ quantify fidelity and perceptual quality
+              across magnification factors.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Magnification accuracy</h3>
+            <p>
+              Spatial-temporal analysis verifies periodic enhancement at the
+              target vessel while surrounding tissue remains stable.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Surgeon assessment</h3>
+            <p>
+              A double-blind expert study evaluates visual quality, robustness,
+              and perceived clinical usefulness.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="publication-section" id="citation">
+        <div class="page-width publication-grid">
+          <div class="publication-details">
+            <p class="section-overline">Publication</p>
+            <h2>Advanced Engineering Informatics</h2>
+            <p class="citation-title">
+              EndoControlMag: Robust endoscopic vascular motion magnification
+              with periodic reference resetting and hierarchical tissue-aware
+              dual-mask control
+            </p>
+            <dl>
+              <div><dt>Volume</dt><dd>72</dd></div>
+              <div><dt>Article</dt><dd>104505</dd></div>
+              <div><dt>Published</dt><dd>May 2026</dd></div>
+              <div><dt>Access</dt><dd>Open access</dd></div>
+            </dl>
+            <a
+              class="doi-link"
+              href="https://doi.org/10.1016/j.aei.2026.104505"
+              target="_blank"
+              rel="noreferrer"
+            >
+              doi.org/10.1016/j.aei.2026.104505
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="bibtex-card">
+            <div class="bibtex-header">
+              <span>BibTeX</span>
+              <button id="copy-bibtex" type="button">Copy citation</button>
+            </div>
+            <pre id="bibtex"><code>@article{wang2026endocontrolmag,
+  title   = {EndoControlMag: Robust endoscopic vascular
+             motion magnification with periodic reference
+             resetting and hierarchical tissue-aware
+             dual-mask control},
+  author  = {Wang, An and Zhou, Rulin and Xu, Mengya and
+             Ye, Yiru and Gou, Longfei and Chang, Yiting
+             and Chen, Hao and Lim, Chwee Ming and
+             Wang, Jiankun and Ren, Hongliang},
+  journal = {Advanced Engineering Informatics},
+  volume  = {72},
+  pages   = {104505},
+  year    = {2026},
+  doi     = {10.1016/j.aei.2026.104505}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="page-width footer-inner">
+        <div>
+          <strong>EndoControlMag</strong>
+          <p>Robust vascular motion magnification for endoscopic surgery.</p>
+        </div>
+        <div class="footer-links">
+          <a href="public/assets/paper/endocontrolmag.pdf">Paper</a>
+          <a href="https://arxiv.org/abs/2507.15292">arXiv</a>
+          <a href="https://github.com/cho-haz/EndoControlMag">GitHub</a>
+          <a href="http://www.labren.org/mm/">REN Lab</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

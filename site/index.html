@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Eight Medical and Surgical AI projects spanning visual enhancement, localization, tracking, attention, robotic control, video foundation models, and hierarchical multimodal benchmarking.">
+  <meta name="theme-color" content="#ffffff">
+  <title>REN Lab · Surgical AI Project Overview</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to projects</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Project overview home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>
+          <strong>REN Lab</strong>
+          <small>Project Overview</small>
+        </span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#arc">Research arc</a>
+        <a href="#projects">Projects</a>
+        <a href="#perspective">Perspective</a>
+        <a href="JEPA2World/">JEPA → World</a>
+        <a class="nav-cta" href="#project-01">Start the journey <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Medical &amp; Surgical AI · Eight Projects</p>
+          <h1>From pixels to<br><em>surgical intelligence.</em></h1>
+          <p class="hero-lead">
+            A research journey from making subtle signals visible, to locating and tracking
+            what matters, to understanding intent, controlling the camera, and learning
+            surgery as a continuous process, and testing multimodal understanding across
+            space and time.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#arc">Explore the research arc <span aria-hidden="true">↘</span></a>
+            <a class="text-link" href="http://www.labren.org/mm/">Visit REN Lab <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="hero-map" aria-label="Eight-step surgical AI research trajectory">
+          <div class="map-caption">
+            <span>Research trajectory</span>
+            <span>01 — 08</span>
+          </div>
+          <div class="map-line" aria-hidden="true"></div>
+          <a class="map-node node-01" href="#project-01"><b>01</b><span>Amplify</span><small>EndoControlMag</small></a>
+          <a class="map-node node-02" href="#project-02"><b>02</b><span>Localize</span><small>BleedOrigin</small></a>
+          <a class="map-node node-03" href="#project-03"><b>03</b><span>Track</span><small>Endo-TTAP</small></a>
+          <a class="map-node node-04" href="#project-04"><b>04</b><span>Ground</span><small>VL-SurgPT</small></a>
+          <a class="map-node node-05" href="#project-05"><b>05</b><span>Attend</span><small>SurgAtt-Tracker</small></a>
+          <a class="map-node node-06" href="#project-06"><b>06</b><span>Control</span><small>SurgLAT</small></a>
+          <a class="map-node node-07" href="#project-07"><b>07</b><span>Understand</span><small>SurgMotion</small></a>
+          <a class="map-node node-08" href="#project-08"><b>08</b><span>Benchmark</span><small>ESD-MLLM</small></a>
+          <div class="map-center" aria-hidden="true">
+            <span>Surgical</span>
+            <strong>AI</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-index" aria-label="Project collection summary">
+        <div><strong>08</strong><span>Research projects</span></div>
+        <div><strong>01</strong><span>Connected story</span></div>
+        <div><strong>Vision</strong><span>Perception &amp; tracking</span></div>
+        <div><strong>Action</strong><span>Understanding &amp; control</span></div>
+      </div>
+    </section>
+
+    <section class="arc-section section" id="arc">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow"><span></span> The research arc</p>
+            <h2>Each project answers the question left by the last.</h2>
+          </div>
+          <p>
+            The sequence moves from low-level visual signals toward higher-level temporal
+            reasoning and embodied surgical assistance.
+          </p>
+        </div>
+
+        <div class="arc-flow">
+          <a href="#project-01" style="--tone:#b76b5d">
+            <span>01</span><strong>Amplify</strong><small>Can we reveal motion that is hard to see?</small>
+          </a>
+          <i aria-hidden="true">→</i>
+          <a href="#project-02" style="--tone:#b98948">
+            <span>02</span><strong>Localize</strong><small>Can we find a source before it disappears?</small>
+          </a>
+          <i aria-hidden="true">→</i>
+          <a href="#project-03" style="--tone:#367895">
+            <span>03</span><strong>Track</strong><small>Can we keep the same tissue point over time?</small>
+          </a>
+          <i aria-hidden="true">→</i>
+          <a href="#project-04" style="--tone:#586f9c">
+            <span>04</span><strong>Ground</strong><small>Can language explain what a point is doing?</small>
+          </a>
+          <i aria-hidden="true">→</i>
+          <a href="#project-05" style="--tone:#745c84">
+            <span>05</span><strong>Attend</strong><small>Can the system follow clinical intent?</small>
+          </a>
+          <i aria-hidden="true">→</i>
+          <a href="#project-06" style="--tone:#4e806f">
+            <span>06</span><strong>Control</strong><small>Can attention guide a robotic camera?</small>
+          </a>
+          <i aria-hidden="true">→</i>
+          <a href="#project-07" style="--tone:#315f78">
+            <span>07</span><strong>Understand</strong><small>Can one model learn how surgery unfolds?</small>
+          </a>
+          <i aria-hidden="true">→</i>
+          <a href="#project-08" style="--tone:#087f78">
+            <span>08</span><strong>Benchmark</strong><small>Can we test understanding across space and time?</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+      <aside class="project-progress" aria-label="Project chapter navigation">
+        <span class="progress-label">PROJECTS</span>
+        <div class="progress-line"><i id="progress-fill"></i></div>
+        <a class="active" href="#project-01" data-progress="project-01"><span>01</span><b>EndoControlMag</b></a>
+        <a href="#project-02" data-progress="project-02"><span>02</span><b>BleedOrigin</b></a>
+        <a href="#project-03" data-progress="project-03"><span>03</span><b>Endo-TTAP</b></a>
+        <a href="#project-04" data-progress="project-04"><span>04</span><b>VL-SurgPT</b></a>
+        <a href="#project-05" data-progress="project-05"><span>05</span><b>SurgAtt-Tracker</b></a>
+        <a href="#project-06" data-progress="project-06"><span>06</span><b>SurgLAT</b></a>
+        <a href="#project-07" data-progress="project-07"><span>07</span><b>SurgMotion</b></a>
+        <a href="#project-08" data-progress="project-08"><span>08</span><b>ESD-MLLM</b></a>
+      </aside>
+
+      <article class="project-chapter tone-coral" id="project-01" data-project="project-01">
+        <div class="container chapter-grid">
+          <div class="chapter-visual">
+            <div class="visual-frame">
+              <img src="assets/endocontrolmag.jpg" alt="EndoControlMag project homepage preview">
+              <span class="visual-number">01</span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta"><span>01 · Amplify</span><em>Advanced Engineering Informatics · 2026</em></div>
+            <h2>EndoControlMag</h2>
+            <h3>Reveal vascular motion.<br>Preserve the surgical scene.</h3>
+            <p>
+              Robust endoscopic vascular motion magnification makes subtle pulsation visible
+              while controlling artifacts through periodic reference resetting and
+              tissue-aware dual masks.
+            </p>
+            <ul class="tag-list">
+              <li>Motion magnification</li><li>Endoscopic video</li><li>Visual enhancement</li>
+            </ul>
+            <a class="project-link" href="EndoControlMag/">Open project homepage <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-chapter reverse tone-amber" id="project-02" data-project="project-02">
+        <div class="container chapter-grid">
+          <div class="chapter-visual">
+            <div class="visual-frame">
+              <img src="assets/bleedorigin.jpg" alt="BleedOrigin project homepage preview">
+              <span class="visual-number">02</span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta"><span>02 · Localize</span><em>Dynamic bleeding source localization</em></div>
+            <h2>BleedOrigin</h2>
+            <h3>Find the source<br>before it disappears.</h3>
+            <p>
+              A dual-stage detection and tracking pipeline localizes bleeding onset in
+              endoscopic submucosal dissection, then follows the source as blood changes
+              the visual evidence.
+            </p>
+            <ul class="tag-list">
+              <li>Bleeding source</li><li>Detection &amp; tracking</li><li>ESD</li>
+            </ul>
+            <a class="project-link" href="ESD_BleedOrigin/">Open project homepage <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-chapter tone-blue" id="project-03" data-project="project-03">
+        <div class="container chapter-grid">
+          <div class="chapter-visual">
+            <div class="visual-frame">
+              <img src="assets/endo-ttap.png" alt="Endo-TTAP project homepage preview">
+              <span class="visual-number">03</span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta"><span>03 · Track</span><em>IEEE TMI · Minor Revision</em></div>
+            <h2>Endo-TTAP</h2>
+            <h3>Keep the same point<br>through unreliable vision.</h3>
+            <p>
+              Hybrid flow-point supervision and multi-facet attention combine motion,
+              semantics, occlusion, and uncertainty for long-term tissue tracking through
+              deformation, jitter, reflection, and smoke.
+            </p>
+            <ul class="tag-list">
+              <li>Tissue tracking</li><li>Hybrid supervision</li><li>Uncertainty</li>
+            </ul>
+            <a class="project-link" href="Endo_TTAP/">Open project homepage <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-chapter reverse tone-indigo" id="project-04" data-project="project-04">
+        <div class="container chapter-grid">
+          <div class="chapter-visual">
+            <div class="visual-frame">
+              <img src="assets/vl-surgpt.png" alt="VL-SurgPT project homepage preview">
+              <span class="visual-number">04</span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta"><span>04 · Ground</span><em>AAAI 2026 · Oral</em></div>
+            <h2>VL-SurgPT</h2>
+            <h3>Add semantic context<br>to point trajectories.</h3>
+            <p>
+              Vision-language annotations describe tissue and instrument status over time,
+              allowing semantic predictions to become tracking cues in challenging in-vivo
+              surgical video.
+            </p>
+            <ul class="tag-list">
+              <li>Vision-language</li><li>Point tracking</li><li>Dataset &amp; benchmark</li>
+            </ul>
+            <a class="project-link" href="VL-SurgPT-AAAI/">Open project homepage <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-chapter tone-violet" id="project-05" data-project="project-05">
+        <div class="container chapter-grid">
+          <div class="chapter-visual">
+            <div class="visual-frame">
+              <img src="assets/surgatt-tracker.png" alt="SurgAtt-Tracker project homepage preview">
+              <span class="visual-number">05</span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta"><span>05 · Attend</span><em>Preprint · 2026</em></div>
+            <h2>SurgAtt-Tracker</h2>
+            <h3>Track attention,<br>not just instruments.</h3>
+            <p>
+              Temporal proposal reranking and motion-aware refinement model the operative
+              region as a changing expression of clinical intent rather than a fixed object
+              category.
+            </p>
+            <ul class="tag-list">
+              <li>Surgical attention</li><li>Online tracking</li><li>Temporal reasoning</li>
+            </ul>
+            <a class="project-link" href="SurgAtt-Tracker/">Open project homepage <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-chapter reverse tone-green" id="project-06" data-project="project-06">
+        <div class="container chapter-grid">
+          <div class="chapter-visual">
+            <div class="visual-frame wide-image">
+              <img src="assets/surglat.png" alt="SurgLAT attention and robotic laparoscope control overview">
+              <span class="visual-number">06</span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta"><span>06 · Control</span><em>Perception → Robot action</em></div>
+            <h2>SurgLAT</h2>
+            <h3>Turn latent attention<br>into camera motion.</h3>
+            <p>
+              Selective causal memory infers where the surgeon is working, estimates an
+              appropriate viewing depth, and converts that state into RCM-constrained
+              robotic laparoscope control.
+            </p>
+            <ul class="tag-list">
+              <li>Latent attention</li><li>Depth-aware control</li><li>Robotic laparoscopy</li>
+            </ul>
+            <div class="link-row">
+              <a class="project-link" href="https://surglat-home-page.pages.dev/">Open live project <span aria-hidden="true">↗</span></a>
+              <a class="secondary-link" href="SurgLAT/">Project entry</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-chapter tone-navy" id="project-07" data-project="project-07">
+        <div class="container chapter-grid">
+          <div class="chapter-visual">
+            <div class="visual-frame">
+              <img src="assets/surgmotion.png" alt="SurgMotion video-native surgical foundation model overview">
+              <span class="visual-number">07</span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta"><span>07 · Understand</span><em>Video-native foundation model · 2026</em></div>
+            <h2>SurgMotion</h2>
+            <h3>Learn how surgery<br>unfolds over time.</h3>
+            <p>
+              A video-native foundation model shifts surgical pretraining from static
+              appearance toward latent motion prediction, building transferable temporal
+              representations across procedures and tasks.
+            </p>
+            <ul class="tag-list">
+              <li>Foundation model</li><li>Self-supervised video</li><li>Universal understanding</li>
+            </ul>
+            <div class="link-row">
+              <a class="project-link" href="https://surgmotion.cares-copilot.com/">Open live project <span aria-hidden="true">↗</span></a>
+              <a class="secondary-link" href="SurgMotion/">Project entry</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-chapter reverse tone-teal" id="project-08" data-project="project-08">
+        <div class="container chapter-grid">
+          <div class="chapter-visual">
+            <div class="visual-frame">
+              <img src="assets/esd-mllm.png" alt="ESD-MLLM hierarchical multimodal benchmark homepage preview">
+              <span class="visual-number">08</span>
+            </div>
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta"><span>08 · Benchmark</span><em>Dataset &amp; benchmark · Manuscript in preparation</em></div>
+            <h2>ESD-MLLM</h2>
+            <h3>Read the procedure,<br>not just a frame.</h3>
+            <p>
+              A patient-wise ESD benchmark organizes 16 tasks into frame recognition,
+              point localization, clip understanding, temporal grounding, and short-horizon
+              anticipation across 22 patients and 27 video segments.
+            </p>
+            <ul class="tag-list">
+              <li>Multimodal benchmark</li><li>Temporal reasoning</li><li>ESD</li>
+            </ul>
+            <a class="project-link" href="ESD_MLLM/">Open project homepage <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="perspective-section section" id="perspective">
+      <div class="container perspective-grid">
+        <div>
+          <p class="eyebrow light"><span></span> One connected perspective</p>
+          <h2>The unit of intelligence keeps expanding.</h2>
+        </div>
+        <div class="scale-stack">
+          <div><span>Signal</span><i></i><strong>Subtle vascular motion</strong></div>
+          <div><span>Point</span><i></i><strong>Bleeding source &amp; tissue trajectory</strong></div>
+          <div><span>Meaning</span><i></i><strong>Semantic state &amp; clinical attention</strong></div>
+          <div><span>Action</span><i></i><strong>Robotic view control</strong></div>
+          <div><span>Process</span><i></i><strong>Universal surgical video understanding</strong></div>
+          <div><span>Benchmark</span><i></i><strong>Hierarchical multimodal reasoning</strong></div>
+        </div>
+        <p class="perspective-copy">
+          The collection moves from a local visual cue to a temporally grounded model of
+          surgical activity and a protocol for testing it. Together, the projects connect <strong>seeing</strong>,
+          <strong>following</strong>, <strong>understanding</strong>, and
+          <strong>acting</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>REN Lab</strong><small>Medical &amp; Surgical AI</small></span>
+        </a>
+        <p>Eight projects, one research explainer, and one evolving question.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#arc">Research arc</a>
+        <a href="#project-01">Start at project 01</a>
+        <a href="JEPA2World/">JEPA → World explainer</a>
+        <a href="http://www.labren.org/mm/">REN Lab ↗</a>
+      </div>
+      <div class="footer-note">
+        <span>Published with GitHub Pages</span>
+        <span>Last updated · July 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

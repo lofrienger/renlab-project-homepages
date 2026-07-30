@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SurgAtt-Tracker tracks a surgeon's visual attention online through temporal proposal reranking and motion-aware refinement.">
+  <meta name="theme-color" content="#ffffff">
+  <title>SurgAtt-Tracker — Online Surgical Attention Tracking</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="shell nav-shell">
+      <a class="brand" href="#top" aria-label="SurgAtt-Tracker home">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>SurgAtt<span>Tracker</span></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav" data-menu-button>
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-menu>
+        <a href="#dataset">Dataset</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#demo">Demo</a>
+        <a class="nav-paper" href="paper.pdf">Paper <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Preprint · February 2026</div>
+          <h1>Track attention,<br><em>not just instruments.</em></h1>
+          <p class="hero-deck">SurgAtt-Tracker estimates where a surgeon is focusing—online, frame by frame—by reranking temporally coherent proposals and refining them with motion.</p>
+          <div class="hero-actions" aria-label="Project resources">
+            <a class="button button-primary" href="paper.pdf">
+              <span class="button-icon" aria-hidden="true">↓</span> Paper
+            </a>
+            <a class="button button-secondary" href="https://arxiv.org/abs/2602.20636v1">
+              arXiv <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-secondary" href="https://anonymous.4open.science/r/SurgAtt-Tracker-Code-D018">
+              Code <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-secondary" href="https://huggingface.co/datasets/Anonymousyyyy/ICML_SurgAtt/tree/main">
+              Dataset <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="hero-proof" aria-label="Key project facts">
+            <div><strong>1.16M</strong><span>annotated frames</span></div>
+            <div><strong>12.5</strong><span>FPS online</span></div>
+            <div><strong>3</strong><span>surgical domains</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="From a surgical frame to a dense attention heatmap">
+          <div class="visual-label">
+            <span class="live-dot"></span>
+            ONLINE ATTENTION
+            <b>12.5 FPS</b>
+          </div>
+          <img src="public/assets/images/hero-attention.jpg" alt="A predicted attention heatmap overlaid on a surgical frame">
+          <div class="visual-caption">
+            <span>Frame <b>t</b></span>
+            <span>Attention density</span>
+            <span>Tracked focus</span>
+          </div>
+          <div class="attention-orbit" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="shell author-block">
+        <p class="authors">
+          <strong>Rulin Zhou*</strong>, <strong>Guankun Wang*</strong>, <strong>An Wang*</strong>, Yujie Ma, Lixin Ouyang, Bolin Cui, Junyan Li, Chaowei Zhu, Mingyang Li, Ming Chen, Xiaopin Zhong, Peng Lu, Jiankun Wang, Xianming Liu, <strong>Hongliang Ren†</strong>
+        </p>
+        <p class="affiliations">
+          CUHK · HKU · Shenzhen University · Shenzhen People’s Hospital · SUSTech
+          <span>* Equal contribution · † Corresponding author</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section problem-section" id="overview">
+      <div class="shell">
+        <div class="section-intro reveal">
+          <span class="section-kicker">01 · Motivation</span>
+          <h2>The camera should follow <em>clinical intent.</em></h2>
+          <p>Instrument detection tells us what is visible. Surgical attention tells us what matters now. That distinction is essential for a robotic endoscope that must keep the operative target centered without interrupting the surgeon.</p>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-card reveal">
+            <span class="card-number">01</span>
+            <h3>Boxes are too discrete</h3>
+            <p>A single point or bounding box cannot express the gradual, uncertain focus of attention around a surgical target.</p>
+          </article>
+          <article class="problem-card reveal">
+            <span class="card-number">02</span>
+            <h3>Top-1 detections flicker</h3>
+            <p>The correct target often remains among the top proposals, even when the detector’s most confident choice jumps across frames.</p>
+          </article>
+          <article class="problem-card card-accent reveal">
+            <span class="card-number">03</span>
+            <h3>Motion carries intent</h3>
+            <p>Temporal consistency and local motion provide the missing signal for stable, continuous online tracking.</p>
+          </article>
+        </div>
+
+        <figure class="vision-figure figure-card reveal">
+          <button class="figure-button" type="button" data-lightbox="public/assets/images/vision.jpg" aria-label="Open application vision figure">
+            <img src="public/assets/images/vision.jpg" alt="Comparison of doctor-assisted endoscope control and AI-guided robotic endoscope control">
+            <span class="zoom-cue" aria-hidden="true">＋</span>
+          </button>
+          <figcaption>
+            <span>Application vision</span>
+            From manual camera assistance to attention-guided robotic endoscope control.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section dataset-section" id="dataset">
+      <div class="shell">
+        <div class="section-intro section-intro-wide reveal">
+          <span class="section-kicker">02 · SurgAtt-1.16M</span>
+          <h2>Attention at the scale of <em>real surgery.</em></h2>
+          <p>A large-scale benchmark spans gastrointestinal, gynecologic, and urologic procedures. Expert-annotated target boxes are converted into temporally decaying anisotropic Gaussian heatmaps, turning discrete labels into dense attention supervision.</p>
+        </div>
+
+        <div class="stat-row reveal">
+          <div><strong>141 h</strong><span>raw laparoscopic video</span></div>
+          <div><strong>25</strong><span>SZPH patients</span></div>
+          <div><strong>125</strong><span>curated SZPH clips</span></div>
+          <div><strong>25 FPS</strong><span>dense temporal labels</span></div>
+        </div>
+
+        <div class="dataset-layout">
+          <figure class="figure-card reveal">
+            <button class="figure-button" type="button" data-lightbox="public/assets/images/dataset.jpg" aria-label="Open dataset composition figure">
+              <img src="public/assets/images/dataset.jpg" alt="Composition of SurgAtt-1.16M across gastrointestinal, gynecologic, and urologic surgery">
+              <span class="zoom-cue" aria-hidden="true">＋</span>
+            </button>
+            <figcaption><span>Dataset composition</span>Three procedure families, multiple institutions, one unified task.</figcaption>
+          </figure>
+
+          <div class="dataset-copy reveal">
+            <div class="domain-item">
+              <span class="domain-index">A</span>
+              <div><h3>SurgAtt-SZPH</h3><p>Rectal and gastric resections · 1.00M frames</p></div>
+            </div>
+            <div class="domain-item">
+              <span class="domain-index">B</span>
+              <div><h3>AutoLaparo</h3><p>Gynecologic surgery · 75K frames</p></div>
+            </div>
+            <div class="domain-item">
+              <span class="domain-index">C</span>
+              <div><h3>Hamlyn</h3><p>Urologic surgery · 82K frames</p></div>
+            </div>
+            <p class="small-note">Annotation priority: tissue–tool interaction, active effector, then navigational center when no active action is present.</p>
+          </div>
+        </div>
+
+        <figure class="heatmap-strip reveal">
+          <img src="public/assets/images/heatmap-sequence.png" alt="A labeled box transformed into a dense Gaussian heatmap">
+          <figcaption><strong>Box → density.</strong> A temporally aware Gaussian target captures the region around the operative focus.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method">
+      <div class="shell">
+        <div class="section-intro reveal">
+          <span class="section-kicker">03 · Method</span>
+          <h2>Keep the candidates.<br><em>Recover the intention.</em></h2>
+          <p>SurgAtt-Tracker does not ask a detector to solve temporal reasoning alone. It preserves high-recall proposals, aligns their features across time, then uses motion to refine a continuous attention estimate.</p>
+        </div>
+
+        <div class="method-steps reveal" aria-label="Method stages">
+          <div class="method-step is-active" data-step="1">
+            <span>1</span><h3>Propose</h3><p>A frozen detector produces Top-K target candidates and multi-scale visual features.</p>
+          </div>
+          <div class="method-step" data-step="2">
+            <span>2</span><h3>Decode</h3><p>A multi-scale ROI decoder creates aligned, proposal-level embeddings.</p>
+          </div>
+          <div class="method-step" data-step="3">
+            <span>3</span><h3>Rerank</h3><p>AS-Rerank learns cross-frame consistency and reorders the most plausible targets.</p>
+          </div>
+          <div class="method-step" data-step="4">
+            <span>4</span><h3>Refine</h3><p>MAA-Refine fuses visual cues with geometric motion for a stable heatmap.</p>
+          </div>
+        </div>
+
+        <figure class="method-figure figure-card reveal">
+          <button class="figure-button" type="button" data-lightbox="public/assets/images/method.jpg" aria-label="Open SurgAtt-Tracker architecture figure">
+            <img src="public/assets/images/method.jpg" alt="SurgAtt-Tracker architecture with detector, ROI decoder, attention score reranking, and motion-aware refinement">
+            <span class="zoom-cue" aria-hidden="true">＋</span>
+          </button>
+          <figcaption><span>Model architecture</span>Proposal-level temporal reasoning followed by motion-aware adaptive refinement.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results">
+      <div class="shell">
+        <div class="section-intro section-intro-wide reveal">
+          <span class="section-kicker">04 · Results</span>
+          <h2>More stable attention.<br><em>Less localization error.</em></h2>
+          <p>On SurgAtt-SZPH, the full model improves all five dense-attention metrics over the strongest detector baseline while remaining online.</p>
+        </div>
+
+        <div class="result-grid reveal">
+          <article class="metric-card metric-primary">
+            <span>NSS ↑</span><strong>2.580</strong><small>+8.9% vs. RT-DETRv2</small>
+          </article>
+          <article class="metric-card">
+            <span>CC ↑</span><strong>0.871</strong><small>+6.0%</small>
+          </article>
+          <article class="metric-card">
+            <span>SIM ↑</span><strong>0.829</strong><small>+12.2%</small>
+          </article>
+          <article class="metric-card">
+            <span>MSE ↓</span><strong>0.015</strong><small>−37.5%</small>
+          </article>
+          <article class="metric-card">
+            <span>MAE ↓</span><strong>0.051</strong><small>−40.7%</small>
+          </article>
+        </div>
+
+        <div class="result-story reveal">
+          <div class="result-callout">
+            <span>Localization error</span>
+            <div class="error-flow">
+              <div><strong>52.2</strong><small>Detector</small></div>
+              <i aria-hidden="true">→</i>
+              <div><strong>37.0</strong><small>+ Rerank</small></div>
+              <i aria-hidden="true">→</i>
+              <div class="final"><strong>27.5</strong><small>+ Refine</small></div>
+            </div>
+            <p>AS-Rerank removes unstable choices; motion-aware refinement closes the remaining spatial gap.</p>
+          </div>
+          <figure class="figure-card compact-figure">
+            <button class="figure-button" type="button" data-lightbox="public/assets/images/scene-results.jpg" aria-label="Open scene-wise radar results">
+              <img src="public/assets/images/scene-results.jpg" alt="Radar plots comparing SurgAtt-Tracker with baselines across five surgical scenes">
+              <span class="zoom-cue" aria-hidden="true">＋</span>
+            </button>
+            <figcaption><span>Across scenes</span>Consistent performance across five anatomical settings.</figcaption>
+          </figure>
+        </div>
+
+        <figure class="figure-card qualitative-figure reveal">
+          <button class="figure-button" type="button" data-lightbox="public/assets/images/qualitative.jpg" aria-label="Open qualitative attention comparison">
+            <img src="public/assets/images/qualitative.jpg" alt="Qualitative comparison of predicted surgical attention heatmaps from SurgAtt-Tracker and baseline methods">
+            <span class="zoom-cue" aria-hidden="true">＋</span>
+          </button>
+          <figcaption><span>Qualitative comparison</span>Predictions remain concentrated around the operative focus through occlusion, clutter, and fast motion.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="shell">
+        <div class="section-intro reveal">
+          <span class="section-kicker">05 · Online Demo</span>
+          <h2>One tracker.<br><em>Three surgical domains.</em></h2>
+          <p>Switch between gastrointestinal, gynecologic, and urologic examples. The visualization overlays the estimated attention region on each endoscopic frame.</p>
+        </div>
+
+        <div class="demo-tabs reveal">
+          <div class="tab-list" role="tablist" aria-label="Demo datasets">
+            <button type="button" role="tab" id="tab-szph" aria-controls="panel-szph" aria-selected="true" data-demo-tab="szph">
+              <span>SZPH</span><small>Gastrointestinal</small>
+            </button>
+            <button type="button" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="false" data-demo-tab="auto">
+              <span>AutoLaparo</span><small>Gynecologic</small>
+            </button>
+            <button type="button" role="tab" id="tab-hamlyn" aria-controls="panel-hamlyn" aria-selected="false" data-demo-tab="hamlyn">
+              <span>Hamlyn</span><small>Urologic</small>
+            </button>
+          </div>
+
+          <div class="video-panel" role="tabpanel" id="panel-szph" aria-labelledby="tab-szph" data-demo-panel="szph">
+            <video controls muted loop playsinline preload="metadata" poster="public/assets/images/qualitative.jpg">
+              <source src="public/assets/media/szph.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-panel" role="tabpanel" id="panel-auto" aria-labelledby="tab-auto" data-demo-panel="auto" hidden>
+            <video controls muted loop playsinline preload="none" poster="public/assets/images/qualitative.jpg">
+              <source src="public/assets/media/autolaparo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="video-panel" role="tabpanel" id="panel-hamlyn" aria-labelledby="tab-hamlyn" data-demo-panel="hamlyn" hidden>
+            <video controls muted loop playsinline preload="none" poster="public/assets/images/qualitative.jpg">
+              <source src="public/assets/media/hamlyn.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resources-section" id="resources">
+      <div class="shell resources-grid">
+        <div class="resource-copy reveal">
+          <span class="section-kicker">06 · Resources</span>
+          <h2>Explore the project.</h2>
+          <p>Read the preprint, inspect the dataset and code, or reuse the citation below.</p>
+          <div class="resource-links">
+            <a href="paper.pdf"><span>PDF</span>Local paper <b>↓</b></a>
+            <a href="https://arxiv.org/abs/2602.20636v1"><span>ARXIV</span>Abstract page <b>↗</b></a>
+            <a href="https://huggingface.co/datasets/Anonymousyyyy/ICML_SurgAtt/tree/main"><span>DATA</span>SurgAtt-1.16M <b>↗</b></a>
+            <a href="https://anonymous.4open.science/r/SurgAtt-Tracker-Code-D018"><span>CODE</span>Implementation <b>↗</b></a>
+          </div>
+        </div>
+
+        <div class="citation-card reveal">
+          <div class="citation-head"><span>BibTeX</span><button type="button" data-copy-citation>Copy citation</button></div>
+          <pre><code id="citation">@article{zhou2026surgatt,
+  title={SurgAtt-Tracker: Online Surgical Attention
+         Tracking via Temporal Proposal Reranking
+         and Motion-Aware Refinement},
+  author={Zhou, Rulin and Wang, Guankun and Wang, An
+          and others},
+  journal={arXiv preprint arXiv:2602.20636},
+  year={2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        <span>SurgAtt<span>Tracker</span></span>
+      </a>
+      <p>Online surgical attention tracking for intelligent robotic endoscopy.</p>
+      <div>
+        <a href="https://icml-3977-yy.github.io/SurgAtt-Tracker/">Original page</a>
+        <a href="https://github.com/ICML-3977-yy/SurgAtt-Tracker">GitHub</a>
+        <span>© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox-dialog>
+    <button type="button" aria-label="Close figure" data-lightbox-close>×</button>
+    <img src="public/assets/images/hero-attention.jpg" alt="">
+  </dialog>
+</body>
+</html>

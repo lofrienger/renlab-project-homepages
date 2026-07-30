@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Endo-TTAP: robust endoscopic tissue point tracking with multi-facet guided attention and hybrid flow-point supervision.">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Endo-TTAP · Robust Endoscopic Tissue Tracking</title>
+  <link rel="icon" href="public/assets/images/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Endo-TTAP home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>Endo-TTAP</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#method">Method</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#results">Results</a>
+        <a href="#demo">Demo</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow status">
+            <span class="status-dot"></span>
+            IEEE TMI · Minor Revision
+          </div>
+          <p class="kicker">Endoscopic tissue point tracking</p>
+          <h1>Track tissue through what the camera cannot trust.</h1>
+          <p class="hero-deck">
+            <strong>Endo-TTAP</strong> combines motion, semantics, and uncertainty with a
+            two-stage flow-point supervision strategy—keeping trajectories reliable through
+            deformation, occlusion, jitter, reflection, and smoke.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#demo">
+              Compare tracking
+              <span aria-hidden="true">↘</span>
+            </a>
+            <a class="button button-secondary" href="paper-arxiv.pdf">Read preprint</a>
+            <a class="text-link" href="https://github.com/Adampc888/Endo_TTAP">Code <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="authors">
+            Rulin Zhou<sup>*</sup>, Wenlong He<sup>*</sup>, An Wang<sup>*</sup>, Qiqi Yao,
+            Haijun Hu, Jiankun Wang, Xi Zhang, Hongliang Ren<sup>†</sup>
+          </p>
+          <p class="affiliation">REN Lab and collaborators · Shenzhen, Hong Kong</p>
+          <p class="author-note"><sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding author</p>
+        </div>
+
+        <div class="hero-visual" aria-label="Tissue tracking sequence comparing ground truth, MFT, and Endo-TTAP">
+          <div class="visual-toolbar">
+            <span><i></i> trajectory inspection</span>
+            <span>t = 0 → T</span>
+          </div>
+          <img src="public/assets/images/abstract.png" alt="Endoscopic sequence showing ground-truth, MFT, and Endo-TTAP tracked points">
+          <div class="visual-legend" aria-hidden="true">
+            <span><i class="dot dot-black"></i> Ground truth</span>
+            <span><i class="dot dot-blue"></i> MFT</span>
+            <span><i class="dot dot-red"></i> Endo-TTAP</span>
+          </div>
+        </div>
+      </div>
+      <div class="container fact-strip" aria-label="Project at a glance">
+        <div><strong>2-stage</strong><span>hybrid supervision</span></div>
+        <div><strong>250</strong><span>video segments</span></div>
+        <div><strong>5</strong><span>clinical stress tests</span></div>
+        <div><strong>3</strong><span>evaluation datasets</span></div>
+      </div>
+    </section>
+
+    <section class="section problem-section">
+      <div class="container">
+        <div class="section-intro split-intro">
+          <div>
+            <p class="eyebrow">The tracking gap</p>
+            <h2>A point can disappear. The anatomy does not.</h2>
+          </div>
+          <p>
+            Surgical tissue rarely behaves like an ordinary video benchmark. It stretches,
+            leaves the field of view, hides behind instruments, and changes appearance in seconds.
+            Dense manual trajectories are also costly to annotate.
+          </p>
+        </div>
+        <div class="challenge-grid">
+          <article class="challenge-card">
+            <span class="card-index">01</span>
+            <div class="mini-visual deform" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Non-rigid motion</h3>
+            <p>The same tissue point moves with deformation—not as a rigid object.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="card-index">02</span>
+            <div class="mini-visual occlude" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Visual interruption</h3>
+            <p>Instruments, glare, and smoke can erase reliable appearance cues.</p>
+          </article>
+          <article class="challenge-card">
+            <span class="card-index">03</span>
+            <div class="mini-visual sparse" aria-hidden="true"><i></i><i></i><i></i></div>
+            <h3>Sparse supervision</h3>
+            <p>Expert trajectory labels are valuable, but too scarce for direct scaling.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section method-section" id="method">
+      <div class="container">
+        <div class="section-intro method-heading">
+          <p class="eyebrow">Our approach</p>
+          <h2>Learn motion first. Adapt to surgery second.</h2>
+          <p>
+            Endo-TTAP turns complementary weak signals into one robust tracking system.
+          </p>
+        </div>
+
+        <div class="stage-rail" aria-label="Two-stage training strategy">
+          <article class="stage stage-one">
+            <div class="stage-number">Stage 1</div>
+            <div>
+              <p class="stage-label">Synthetic initialization</p>
+              <h3>Dense optical flow teaches motion.</h3>
+              <p>Supervised flow ground truth builds a stable motion representation before entering the surgical domain.</p>
+            </div>
+          </article>
+          <div class="stage-arrow" aria-hidden="true">
+            <span>domain transition</span>
+            <i></i>
+          </div>
+          <article class="stage stage-two">
+            <div class="stage-number">Stage 2</div>
+            <div>
+              <p class="stage-label">Surgical adaptation</p>
+              <h3>Real videos teach anatomy.</h3>
+              <p>Flow consistency and pseudo-point trajectories reduce dependence on sparse manual annotations.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="component-grid">
+          <article class="component-card">
+            <div class="component-icon aca" aria-hidden="true">α</div>
+            <p class="component-tag">ACA</p>
+            <h3>Curriculum adaptation</h3>
+            <p>An exponential schedule progressively bridges synthetic flow and real surgical appearance.</p>
+          </article>
+          <article class="component-card featured">
+            <div class="component-icon mfga" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="component-tag">MFGA</p>
+            <h3>Multi-facet attention</h3>
+            <p>Fuses multi-scale flow, DINOv2 semantics, and motion patterns to predict position, visibility, and uncertainty.</p>
+          </article>
+          <article class="component-card">
+            <div class="component-icon plg" aria-hidden="true"><span></span><i></i></div>
+            <p class="component-tag">PLG</p>
+            <h3>Pseudo-label generation</h3>
+            <p>Combines segmentation, feature anchors, two trackers, and trajectory filtering to create dense supervision.</p>
+          </article>
+        </div>
+
+        <figure class="method-figure">
+          <button class="figure-open" type="button" data-lightbox="public/assets/images/overview.png" aria-label="Open full method overview">
+            <img src="public/assets/images/overview.png" alt="Endo-TTAP overview: hybrid dataset, main framework, multi-facet guided attention, and pseudo-label generator" loading="lazy">
+            <span>Open full figure <i aria-hidden="true">↗</i></span>
+          </button>
+          <figcaption>
+            <strong>System overview.</strong> Hybrid data and hybrid supervision feed a motion–semantic
+            tracking model with explicit occlusion and uncertainty reasoning.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section dataset-section" id="dataset">
+      <div class="container dataset-grid">
+        <div class="dataset-copy">
+          <p class="eyebrow">Endo-TTAPC5</p>
+          <h2>A stress test built around surgical failure modes.</h2>
+          <p class="large-copy">
+            250 endoscopic video segments organized around five clinically meaningful
+            challenges—not just average motion.
+          </p>
+          <div class="dataset-note">
+            <span aria-hidden="true">C5</span>
+            <p><strong>Challenge-aware evaluation</strong> makes it easier to see where a tracker fails and why.</p>
+          </div>
+        </div>
+        <div class="challenge-list">
+          <button class="dataset-item active" type="button" data-scenario="0">
+            <span>01</span><strong>Tissue deformation</strong><em>non-rigid geometry</em>
+          </button>
+          <button class="dataset-item" type="button" data-scenario="1">
+            <span>02</span><strong>Instrument occlusion</strong><em>temporary disappearance</em>
+          </button>
+          <button class="dataset-item" type="button" data-scenario="2">
+            <span>03</span><strong>Camera jitter</strong><em>global motion</em>
+          </button>
+          <button class="dataset-item" type="button" data-scenario="3">
+            <span>04</span><strong>Surface reflection</strong><em>appearance corruption</em>
+          </button>
+          <button class="dataset-item" type="button" data-scenario="4">
+            <span>05</span><strong>Cauterization smoke</strong><em>low visibility</em>
+          </button>
+        </div>
+        <figure class="dataset-preview">
+          <img id="dataset-image" src="public/assets/thumbs/scenario-0.jpg" alt="Tissue deformation tracking example">
+          <figcaption><span id="dataset-number">01</span><strong id="dataset-title">Tissue deformation</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results">
+      <div class="container">
+        <div class="section-intro split-intro">
+          <div>
+            <p class="eyebrow">Benchmark snapshot</p>
+            <h2>Reliable across public and surgical datasets.</h2>
+          </div>
+          <p>
+            Selected results below are reported in the public arXiv v1 preprint.
+            The IEEE TMI manuscript is currently under minor revision.
+          </p>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card">
+            <div class="metric-top"><span>SurgT</span><em>3D robustness</em></div>
+            <strong>0.946</strong>
+            <div class="metric-bar"><i style="--value:94.6%"></i></div>
+            <p>Rob<sub>3D</sub> with 0.9 ± 0.8 mm 3D tracking error.</p>
+          </article>
+          <article class="metric-card metric-primary">
+            <div class="metric-top"><span>STIR</span><em>endpoint error ↓</em></div>
+            <strong>13.324</strong>
+            <div class="metric-compare"><span>MFTIQ 15.659</span><i></i><b>Endo-TTAP</b></div>
+            <p>Lower endpoint error with 0.784 2D accuracy.</p>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Endo-TAPC5<sup>v1</sup></span><em>2D accuracy</em></div>
+            <strong>0.742</strong>
+            <div class="metric-bar"><i style="--value:74.2%"></i></div>
+            <p>Performance on the challenge-oriented preprint benchmark.</p>
+          </article>
+        </div>
+        <p class="metric-footnote">
+          <sup>v1</sup> The preprint uses “Endo-TAPC5”; the revised project uses “Endo-TTAPC5”.
+        </p>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="container">
+        <div class="section-intro demo-heading">
+          <p class="eyebrow">Visual comparison</p>
+          <h2>Switch the challenge. Watch the trajectories.</h2>
+          <p id="scenario-description">Non-rigid tissue motion tests whether tracked points follow anatomy rather than a rigid image pattern.</p>
+        </div>
+
+        <div class="scenario-tabs" role="tablist" aria-label="Tracking challenge">
+          <button class="scenario-tab active" type="button" role="tab" aria-selected="true" data-scenario="0">Deformation</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="1">Occlusion</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="2">Jitter</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="3">Reflection</button>
+          <button class="scenario-tab" type="button" role="tab" aria-selected="false" data-scenario="4">Smoke</button>
+        </div>
+
+        <div class="video-compare">
+          <article class="video-panel baseline">
+            <div class="video-label"><span>Baseline</span><strong>MFT</strong></div>
+            <video id="video-baseline" controls autoplay muted loop playsinline preload="metadata">
+              <source src="public/assets/videos/mft_0_h264.mp4" type="video/mp4">
+            </video>
+          </article>
+          <article class="video-panel ours">
+            <div class="video-label"><span>Ours</span><strong>Endo-TTAP</strong></div>
+            <video id="video-ours" controls autoplay muted loop playsinline preload="metadata">
+              <source src="public/assets/videos/ttap_0_h264.mp4" type="video/mp4">
+            </video>
+          </article>
+        </div>
+        <div class="demo-caption">
+          <span id="scenario-count">01 / 05</span>
+          <strong id="scenario-title">Tissue deformation</strong>
+          <p>Blue: baseline trajectory · Red: Endo-TTAP trajectory</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section resources-section" id="resources">
+      <div class="container resource-grid">
+        <div class="resource-copy">
+          <p class="eyebrow">Explore the work</p>
+          <h2>Paper, code, and citation.</h2>
+          <p>The public preprint and website code are available now. Journal review is ongoing.</p>
+          <div class="resource-buttons">
+            <a class="button button-primary" href="paper-arxiv.pdf">Preprint PDF</a>
+            <a class="button button-secondary" href="https://github.com/Adampc888/Endo_TTAP">GitHub repository <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="http://www.labren.org/mm/">REN Lab <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="citation-card">
+          <div class="citation-head">
+            <span>BibTeX · preprint</span>
+            <button id="copy-citation" type="button">Copy</button>
+          </div>
+          <pre id="citation"><code>@article{zhou2025endottap,
+  title   = {Endo-TTAP: Robust Endoscopic Tissue
+             Tracking via Multi-Facet Guided Attention
+             and Hybrid Flow-point Supervision},
+  author  = {Zhou, Rulin and He, Wenlong and Wang, An
+             and Yao, Qiqi and Hu, Haijun and Wang,
+             Jiankun and Zhang, Xi and Ren, Hongliang},
+  journal = {arXiv preprint arXiv:2503.22394},
+  year    = {2025}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span></span>Endo-TTAP</a>
+        <p>Robust tissue tracking for safer surgical intelligence.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Static project homepage</span>
+        <span>Last updated · July 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" aria-label="Close figure">×</button>
+    <img src="" alt="Full-size Endo-TTAP method overview">
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

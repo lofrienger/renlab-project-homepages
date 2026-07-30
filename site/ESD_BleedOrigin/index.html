@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BleedOrigin localizes the onset and continuously tracks the source of bleeding during endoscopic submucosal dissection."
+    />
+    <meta
+      name="keywords"
+      content="BleedOrigin, surgical AI, ESD, bleeding source localization, endoscopy, detection, tracking"
+    />
+    <title>BleedOrigin — Dynamic Bleeding Source Localization in ESD</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="wordmark" href="#top" aria-label="BleedOrigin home">
+          <span class="wordmark-dot"></span>
+          BleedOrigin
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="#problem">Problem</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#citation">Citation</a>
+        </nav>
+        <a
+          class="topbar-link"
+          href="https://github.com/SzuPc/ESD_BleedOrigin"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero page-width">
+        <div class="venue-line">
+          <span>arXiv · Computer Vision</span>
+          <span>2025</span>
+        </div>
+
+        <h1>BleedOrigin</h1>
+        <p class="paper-title">
+          Dynamic Bleeding Source Localization in Endoscopic Submucosal
+          Dissection via Dual-Stage Detection and Tracking
+        </p>
+
+        <div class="authors" aria-label="Paper authors">
+          <span>Mengya Xu<sup>*</sup></span>
+          <span>Rulin Zhou<sup>*</sup></span>
+          <span>An Wang<sup>*</sup></span>
+          <span>Chaoyang Lyu</span>
+          <span>Zhen Li</span>
+          <span>Ning Zhong</span>
+          <a href="http://www.labren.org/mm/" target="_blank" rel="noreferrer">
+            Hongliang Ren<sup>†</sup>
+          </a>
+        </div>
+        <p class="author-note">
+          <sup>*</sup> Equal contribution &nbsp;&nbsp;
+          <sup>†</sup> Corresponding author
+        </p>
+        <p class="affiliation-line">
+          The Chinese University of Hong Kong · CUHK Shenzhen Research
+          Institute · Qilu Hospital of Shandong University
+        </p>
+
+        <div class="link-row">
+          <a
+            class="project-link project-link-primary"
+            href="https://arxiv.org/pdf/2507.15094"
+            target="_blank"
+          >
+            <span class="link-icon">PDF</span>
+            Paper
+          </a>
+          <a
+            class="project-link"
+            href="https://arxiv.org/abs/2507.15094"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="link-icon">α</span>
+            arXiv
+          </a>
+          <a
+            class="project-link"
+            href="https://github.com/SzuPc/ESD_BleedOrigin"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class="link-icon">&lt;/&gt;</span>
+            Code
+          </a>
+          <a class="project-link" href="#citation">
+            <span class="link-icon">CITE</span>
+            BibTeX
+          </a>
+        </div>
+      </section>
+
+      <section class="hero-demo page-width" aria-labelledby="hero-demo-title">
+        <div class="hero-demo-copy">
+          <p class="section-overline">From onset to hemostasis</p>
+          <h2 id="hero-demo-title">
+            Detect the first bleed.<br />
+            Keep the source in sight.
+          </h2>
+          <p>
+            BleedOrigin connects two tasks that are usually studied separately:
+            prompt bleeding-onset detection and continuous source tracking.
+          </p>
+          <div class="signal-key" aria-label="Visualization legend">
+            <span><i class="signal predicted"></i> Predicted source</span>
+            <span><i class="signal alert"></i> Bleeding alert</span>
+          </div>
+        </div>
+        <figure class="hero-video">
+          <video autoplay muted loop playsinline preload="auto">
+            <source src="public/assets/media/clear-view.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <span>Clear bleeding view</span>
+            Real-time source localization
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="facts page-width" aria-label="Project highlights">
+        <article>
+          <strong>106,222</strong>
+          <span>Endoscopic frames</span>
+        </article>
+        <article>
+          <strong>44</strong>
+          <span>ESD procedures</span>
+        </article>
+        <article>
+          <strong>8</strong>
+          <span>Anatomical sites</span>
+        </article>
+        <article>
+          <strong>6</strong>
+          <span>Clinical challenges</span>
+        </article>
+      </section>
+
+      <section class="tldr" id="problem">
+        <div class="page-width tldr-inner">
+          <p class="section-overline">TL;DR</p>
+          <p>
+            BleedOrigin gives endoscopists an early warning when bleeding starts,
+            identifies its exact origin, and keeps tracking that point through
+            blood, flushing, reflection, camera motion, and instrument
+            interference.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section page-width problem-section">
+        <div class="section-heading">
+          <p class="section-overline">Clinical problem</p>
+          <h2>A few milliseconds before the source disappears.</h2>
+          <p class="section-intro">
+            During ESD, blood can rapidly obscure the field. Endoscopists often
+            flush repeatedly to regain only a brief view of the true source.
+          </p>
+        </div>
+
+        <figure class="paper-figure">
+          <img
+            src="public/assets/images/motivation-method.png"
+            alt="Clinical motivation and BleedOrigin detection-tracking workflow"
+          />
+          <figcaption>
+            The system identifies the initial bleeding source and maintains its
+            location until hemostasis.
+          </figcaption>
+        </figure>
+
+        <div class="problem-flow" aria-label="Clinical workflow">
+          <article>
+            <span>01</span>
+            <strong>Bleeding begins</strong>
+            <p>The source is briefly visible in a dynamic endoscopic scene.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <strong>View becomes obscured</strong>
+            <p>Blood, smoke, reflection, or instruments hide visual evidence.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <strong>Repeated flushing</strong>
+            <p>The clinician repeatedly clears the field to relocate the point.</p>
+          </article>
+          <article class="flow-solution">
+            <span>04</span>
+            <strong>BleedOrigin assists</strong>
+            <p>An alert and a persistent location guide the next intervention.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="dataset-section" id="dataset">
+        <div class="page-width">
+          <div class="section-heading centered-heading">
+            <p class="section-overline">BleedOrigin-Bench</p>
+            <h2>A benchmark designed around the complete bleeding event.</h2>
+            <p class="section-intro">
+              From the first bleeding frame to long-term point tracking, the
+              benchmark captures both when bleeding begins and where it comes
+              from.
+            </p>
+          </div>
+
+          <figure class="paper-figure dataset-figure">
+            <img
+              src="public/assets/images/dataset-overview.png"
+              alt="BleedOrigin-Bench dataset composition and clinical diversity"
+            />
+          </figure>
+
+          <div class="dataset-cards">
+            <article>
+              <span class="card-index">A</span>
+              <p class="card-kicker">Onset detection</p>
+              <h3>66,896 frames</h3>
+              <p>485 clinically annotated bleeding time points.</p>
+            </article>
+            <article>
+              <span class="card-index">B</span>
+              <p class="card-kicker">Source tracking</p>
+              <h3>1,771 expert labels</h3>
+              <p>Plus 39,755 dense pseudo-labeled frames.</p>
+            </article>
+            <article>
+              <span class="card-index">C</span>
+              <p class="card-kicker">Clinical diversity</p>
+              <h3>8 anatomical sites</h3>
+              <p>Collected from 485 clips across 44 procedures.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section page-width" id="method">
+        <div class="section-heading centered-heading">
+          <p class="section-overline">BleedOrigin-Net</p>
+          <h2>One pipeline, two coordinated stages.</h2>
+          <p class="section-intro">
+            The first stage recognizes the onset and localizes the source. The
+            second maintains that location through the rest of the event.
+          </p>
+        </div>
+
+        <figure class="paper-figure method-figure">
+          <img
+            src="public/assets/images/abstract-figure.png"
+            alt="BleedOrigin dual-stage detection and tracking framework"
+          />
+        </figure>
+
+        <div class="stage-grid">
+          <article class="stage-card">
+            <div class="stage-number">Stage 01</div>
+            <p class="card-kicker">Detection</p>
+            <h3>Recognize onset. Pinpoint origin.</h3>
+            <p>
+              Multi-Domain Confidence-based Frame Memory builds temporal context
+              from complementary RGB, HSV, and optical-flow cues.
+            </p>
+            <ul>
+              <li>MDCFM multi-domain frame memory</li>
+              <li>Multi-Domain Gated Attention</li>
+              <li>Frame-level onset and pixel-level source prediction</li>
+            </ul>
+          </article>
+          <article class="stage-card tracking-card">
+            <div class="stage-number">Stage 02</div>
+            <p class="card-kicker">Tracking</p>
+            <h3>Follow the point through change.</h3>
+            <p>
+              Sparse expert annotations are expanded into dense supervision with
+              feature matching, trajectory prediction, and Kalman filtering.
+            </p>
+            <ul>
+              <li>Pseudo-label enhanced training</li>
+              <li>Memory refresh for re-identification</li>
+              <li>Parameter-efficient LoRA fine-tuning</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="metrics-section">
+        <div class="page-width">
+          <div class="section-heading">
+            <p class="section-overline">State-of-the-art performance</p>
+            <h2>Accurate at the moment of onset—and afterward.</h2>
+          </div>
+          <div class="metric-grid">
+            <article>
+              <strong>96.85%</strong>
+              <h3>Onset detection</h3>
+              <p>Frame-level accuracy within ±8 frames.</p>
+            </article>
+            <article>
+              <strong>70.24%</strong>
+              <h3>Initial localization</h3>
+              <p>Pixel-level accuracy within 100 pixels.</p>
+            </article>
+            <article>
+              <strong>96.11%</strong>
+              <h3>Continuous tracking</h3>
+              <p>Pixel-level accuracy within 100 pixels.</p>
+            </article>
+          </div>
+          <p class="comparison-note">
+            Evaluated against YOLOv11/v12, multimodal large language models, and
+            point-tracking baselines.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section page-width" id="results">
+        <div class="section-heading centered-heading">
+          <p class="section-overline">Six surgical scenarios</p>
+          <h2>Localization when the visual evidence changes.</h2>
+          <p class="section-intro">
+            Select a scenario to inspect predictions under common ESD
+            disruptions.
+          </p>
+        </div>
+
+        <div class="scenario-tabs" role="tablist" aria-label="Clinical scenario">
+          <button
+            class="scenario-tab active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-title="Clear bleeding view"
+            data-copy="A visible source provides the reference case for prompt onset localization and stable tracking."
+            data-video="public/assets/media/clear-view.mp4"
+          >
+            <span>01</span> Clear view
+          </button>
+          <button
+            class="scenario-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-title="Obscured bleeding view"
+            data-copy="Pooling blood partially removes the appearance cues around the true source."
+            data-video="public/assets/media/obscure-view.mp4"
+          >
+            <span>02</span> Obscured
+          </button>
+          <button
+            class="scenario-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-title="Light reflection"
+            data-copy="Strong specular highlights can resemble or hide clinically relevant visual changes."
+            data-video="public/assets/media/reflection.mp4"
+          >
+            <span>03</span> Reflection
+          </button>
+          <button
+            class="scenario-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-title="Water flushing"
+            data-copy="Flowing water distorts local appearance and temporarily displaces visible blood."
+            data-video="public/assets/media/water-flushing.mp4"
+          >
+            <span>04</span> Flushing
+          </button>
+          <button
+            class="scenario-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-title="Camera jitter"
+            data-copy="Rapid field-of-view motion challenges both localization and temporal correspondence."
+            data-video="public/assets/media/camera-jitter.mp4"
+          >
+            <span>05</span> Camera jitter
+          </button>
+          <button
+            class="scenario-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-title="Instrument interference"
+            data-copy="Surgical tools can cover the source and create dominant motion in the foreground."
+            data-video="public/assets/media/instrument.mp4"
+          >
+            <span>06</span> Instruments
+          </button>
+        </div>
+
+        <article class="scenario-viewer" role="tabpanel">
+          <div class="scenario-copy">
+            <span id="scenario-number">Scenario 01</span>
+            <h3 id="scenario-title">Clear bleeding view</h3>
+            <p id="scenario-copy">
+              A visible source provides the reference case for prompt onset
+              localization and stable tracking.
+            </p>
+            <div class="viewer-legend">
+              <span><i class="signal predicted"></i> Prediction</span>
+              <span><i class="signal ground-truth"></i> Ground truth</span>
+            </div>
+          </div>
+          <video
+            id="scenario-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+          >
+            <source
+              src="public/assets/media/clear-view.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </article>
+      </section>
+
+      <section class="deployment-section">
+        <div class="page-width deployment-grid">
+          <div>
+            <p class="section-overline">Clinical deployment study</p>
+            <h2>Alert first. Re-identify when evidence returns.</h2>
+            <p>
+              In high-difficulty deployment footage, copious flushing may cause
+              temporary tracking drift. The memory-refresh strategy supports
+              source re-identification once visual features reappear.
+            </p>
+            <div class="deployment-points">
+              <span>Real-time bleeding state</span>
+              <span>Pulsating source alert</span>
+              <span>Memory-based recovery</span>
+            </div>
+          </div>
+          <figure>
+            <video autoplay muted loop playsinline preload="metadata">
+              <source
+                src="public/assets/media/deployment-high.mp4"
+                type="video/mp4"
+              />
+            </video>
+            <figcaption>High-difficulty deployment example</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="content-section page-width contribution-section">
+        <div class="section-heading">
+          <p class="section-overline">What this work contributes</p>
+          <h2>From a segmentation problem to a clinical workflow.</h2>
+        </div>
+        <div class="contribution-grid">
+          <article>
+            <span>01</span>
+            <h3>A new benchmark</h3>
+            <p>
+              Expert labels and dense pseudo-labels for onset, origin, and
+              continuous tracking across diverse ESD cases.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>A dual-stage network</h3>
+            <p>
+              Multi-domain temporal memory for detection, followed by efficient
+              point tracking with recovery.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>A deployment-oriented task</h3>
+            <p>
+              The system is designed around the path from early warning to
+              hemostatic intervention, not a single isolated frame.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="publication-section" id="citation">
+        <div class="page-width publication-grid">
+          <div class="publication-details">
+            <p class="section-overline">Publication</p>
+            <h2>BleedOrigin</h2>
+            <p class="citation-title">
+              Dynamic Bleeding Source Localization in Endoscopic Submucosal
+              Dissection via Dual-Stage Detection and Tracking
+            </p>
+            <dl>
+              <div><dt>Year</dt><dd>2025</dd></div>
+              <div><dt>Archive</dt><dd>arXiv</dd></div>
+              <div><dt>ID</dt><dd>2507.15094</dd></div>
+              <div><dt>Class</dt><dd>cs.CV</dd></div>
+            </dl>
+            <a
+              class="doi-link"
+              href="https://arxiv.org/abs/2507.15094"
+              target="_blank"
+              rel="noreferrer"
+            >
+              arxiv.org/abs/2507.15094 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="bibtex-card">
+            <div class="bibtex-header">
+              <span>BibTeX</span>
+              <button id="copy-bibtex" type="button">Copy citation</button>
+            </div>
+            <pre id="bibtex"><code>@misc{xu2025bleedorigin,
+  title  = {BleedOrigin: Dynamic Bleeding Source
+            Localization in Endoscopic Submucosal
+            Dissection via Dual-Stage Detection
+            and Tracking},
+  author = {Xu, Mengya and Zhou, Rulin and Wang, An
+            and Lyu, Chaoyang and Li, Zhen and
+            Zhong, Ning and Ren, Hongliang},
+  year   = {2025},
+  eprint = {2507.15094},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="page-width footer-inner">
+        <div>
+          <strong>BleedOrigin</strong>
+          <p>Early warning and persistent source localization for ESD bleeding.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://arxiv.org/pdf/2507.15094">Paper</a>
+          <a href="https://arxiv.org/abs/2507.15094">arXiv</a>
+          <a href="https://github.com/SzuPc/ESD_BleedOrigin">GitHub</a>
+          <a href="http://www.labren.org/mm/">REN Lab</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "lecun-ami-2022",
+    "title": "A Path Towards Autonomous Machine Intelligence",
+    "authors": ["Yann LeCun"],
+    "year": 2022,
+    "url": "https://openreview.net/forum?id=BZ5a1r-kVsf",
+    "type": "position paper",
+    "lineage": "JEPA foundation / H-JEPA vision",
+    "license_note": "OpenReview metadata should be checked before reusing any PDF figure; this project cites the paper and redraws the conceptual architecture."
+  },
+  {
+    "id": "ijepa-2023",
+    "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
+    "authors": ["Mahmoud Assran", "Quentin Duval", "Ishan Misra", "Piotr Bojanowski", "Pascal Vincent", "Michael Rabbat", "Yann LeCun", "Nicolas Ballas"],
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2301.08243",
+    "type": "paper",
+    "lineage": "JEPA → I-JEPA / image representation",
+    "license_note": "Cite the paper. Verify the license shown on the current arXiv version before reproducing a figure; prefer an original redrawn diagram."
+  },
+  {
+    "id": "ajepa-2023",
+    "title": "A-JEPA: Joint-Embedding Predictive Architecture Can Listen",
+    "authors": ["Zhengcong Fei", "Mingyuan Fan", "Junshi Huang"],
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2311.15830",
+    "type": "paper",
+    "lineage": "I-JEPA extension / audio spectrograms",
+    "license_note": "Cite the paper. ArXiv listing alone is not permission to copy figures; verify the version-specific license."
+  },
+  {
+    "id": "vjepa-2024",
+    "title": "Revisiting Feature Prediction for Learning Visual Representations from Video",
+    "authors": ["Adrien Bardes", "Quentin Garrido", "Jean Ponce", "Xinlei Chen", "Michael Rabbat", "Yann LeCun", "Mahmoud Assran", "Nicolas Ballas"],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2404.08471",
+    "type": "paper",
+    "lineage": "I-JEPA → V-JEPA / action-free video representation",
+    "license_note": "Cite the paper. Check the current arXiv license before reusing a figure; locally redrawn latent-prediction diagrams are preferred."
+  },
+  {
+    "id": "3djepa-independent-2024",
+    "title": "3D-JEPA: A Joint Embedding Predictive Architecture for 3D Self-Supervised Representation Learning",
+    "authors": ["Naiwen Hu", "Haozhe Cheng", "Yifan Xie", "Shiqi Li", "Jihua Zhu"],
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2409.15803",
+    "type": "paper",
+    "lineage": "I-JEPA extension / 3D point clouds (independent work)",
+    "license_note": "Cite the paper and verify its arXiv license before figure reuse. Do not conflate this work with Meta's later 3D-JEPA/Locate 3D release."
+  },
+  {
+    "id": "tsjepa-2024",
+    "title": "Joint Embedding go Temporal",
+    "authors": ["Sofiane Ennadir", "Siavash Golkar", "Leopoldo Sarra"],
+    "year": 2024,
+    "url": "https://openreview.net/forum?id=FIdbozebmy",
+    "type": "workshop paper",
+    "lineage": "JEPA extension / time series",
+    "license_note": "OpenReview lists CC BY 4.0. If a figure is used, attribute authors, title, source link, license, and any modifications."
+  },
+  {
+    "id": "graphjepa-2025",
+    "title": "Graph-level Representation Learning with Joint-Embedding Predictive Architectures",
+    "authors": ["Geri Skenderi", "Hang Li", "Jiliang Tang", "Marco Cristani"],
+    "year": 2025,
+    "url": "https://openreview.net/forum?id=v47f4DwYZb",
+    "type": "paper",
+    "lineage": "JEPA extension / graph representation",
+    "license_note": "OpenReview lists CC BY 4.0. Attribute any reused or adapted figure and record the modification."
+  },
+  {
+    "id": "jhu-vpt-jepa-2025",
+    "title": "A Vision Foundation Model for Cataract Surgery Using Joint-Embedding Predictive Architecture",
+    "authors": ["Nisarg A. Shah", "Mingze Xia", "Subhasri Vijay", "Shameema Sikder", "S. Swaroop Vedula", "Vishal M. Patel"],
+    "year": 2025,
+    "url": "https://openreview.net/forum?id=QbBPeAIdrk",
+    "type": "paper",
+    "lineage": "V-JEPA-inspired / surgical video foundation model",
+    "license_note": "OpenReview lists CC BY 4.0. A reused figure must name the paper, authors, source, license, and whether it was cropped or annotated."
+  },
+  {
+    "id": "vjepa2-2025",
+    "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
+    "authors": ["Mido Assran", "Adrien Bardes", "David Fan", "Quentin Garrido", "Russell Howes", "Mojtaba Komeili", "Matthew Muckley", "Ammar Rizvi", "Claire Roberts", "Koustuv Sinha", "Artem Zholus", "Sergio Arnaud", "Abha Gejji", "Ada Martin", "Francois Robert Hogan", "Daniel Dugas", "Piotr Bojanowski", "Vasil Khalidov", "Patrick Labatut", "Francisco Massa", "Marc Szafraniec", "Kapil Krishnakumar", "Yong Li", "Xiaodong Ma", "Sarath Chandar", "Franziska Meier", "Yann LeCun", "Michael Rabbat", "Nicolas Ballas"],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.09985",
+    "type": "paper",
+    "lineage": "V-JEPA → V-JEPA 2 (action-free) + V-JEPA 2-AC (action-conditioned planning)",
+    "license_note": "Cite the paper. Confirm the license on the exact arXiv/PDF version before copying figures; use original explanatory graphics by default."
+  },
+  {
+    "id": "audio-jepa-2025",
+    "title": "Audio-JEPA: Joint-Embedding Predictive Architecture for Audio Representation Learning",
+    "authors": ["Ludovic Tuncay", "Etienne Labbé", "Emmanouil Benetos", "Thomas Pellegrini"],
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2507.02915",
+    "type": "paper",
+    "lineage": "JEPA extension / audio representation",
+    "license_note": "Cite the paper and verify the current arXiv license before reusing figures."
+  },
+  {
+    "id": "vljepa-2026",
+    "title": "VL-JEPA: Joint Embedding Predictive Architecture for Vision-Language",
+    "authors": ["Delong Chen", "Mustafa Shukor", "Théo Moutakanni", "Willy Chung", "Jade Yu", "Tejaswi Kasarla", "Allen Bolourchi", "Yann LeCun", "Pascale Fung"],
+    "year": 2026,
+    "url": "https://openreview.net/forum?id=tjimrqc2BU",
+    "type": "conference paper",
+    "lineage": "JEPA → vision-language embedding prediction / selective decoding",
+    "license_note": "Use the license stated by the current OpenReview record. Do not assume model/code licenses also cover paper figures."
+  },
+  {
+    "id": "cjepa-2026",
+    "title": "Causal-JEPA: Learning World Models through Object-Level Latent Interventions",
+    "authors": ["Heejeong Nam", "Quentin Le Lidec", "Lucas Maes", "Yann LeCun", "Randall Balestriero"],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.11389",
+    "type": "preprint",
+    "lineage": "JEPA world models / object-centric relational prediction",
+    "license_note": "Preprint as of the research cutoff. Cite it as such and verify the current arXiv license before any figure reuse."
+  },
+  {
+    "id": "vjepa21-2026",
+    "title": "V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning",
+    "authors": ["Lorenzo Mur-Labadia", "Matthew Muckley", "Amir Bar", "Mido Assran", "Koustuv Sinha", "Michael Rabbat", "Yann LeCun", "Nicolas Ballas", "Adrien Bardes"],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.14482",
+    "type": "preprint",
+    "lineage": "V-JEPA 2 → dense and deeply supervised image-video representations",
+    "license_note": "Preprint as of the research cutoff. Verify its version-specific arXiv license before using figures."
+  },
+  {
+    "id": "leworldmodel-2026",
+    "title": "LeWorldModel: Stable End-to-End Joint-Embedding Predictive Architecture from Pixels",
+    "authors": ["Lucas Maes", "Quentin Le Lidec", "Damien Scieur", "Yann LeCun", "Randall Balestriero"],
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2603.19312",
+    "type": "preprint",
+    "lineage": "LeJEPA principles → compact action-conditioned JEPA world model",
+    "license_note": "Preprint as of the research cutoff. Cite all quantitative claims and verify the exact version's license before figure reuse."
+  },
+  {
+    "id": "dyna-1990",
+    "title": "Integrated Architectures for Learning, Planning, and Reacting Based on Approximating Dynamic Programming",
+    "authors": ["Richard S. Sutton"],
+    "year": 1990,
+    "url": "https://www.scienceopen.com/book?vid=a5d2e04b-4980-4ced-93cf-9320cd23e592",
+    "type": "chapter",
+    "lineage": "world model history / learned model + planning",
+    "license_note": "Citation only. No figure or substantial text should be copied without publisher permission or a verified open license."
+  },
+  {
+    "id": "world-models-2018",
+    "title": "World Models",
+    "authors": ["David Ha", "Jürgen Schmidhuber"],
+    "year": 2018,
+    "url": "https://worldmodels.github.io/",
+    "type": "paper and project page",
+    "lineage": "deep generative world models / VAE + recurrent dynamics + controller",
+    "license_note": "The project page states that most diagrams and text are CC BY 4.0; verify exceptions and attribute the authors, page, license, and any adaptation."
+  },
+  {
+    "id": "planet-2019",
+    "title": "Learning Latent Dynamics for Planning from Pixels",
+    "authors": ["Danijar Hafner", "Timothy Lillicrap", "Ian Fischer", "Ruben Villegas", "David Ha", "Honglak Lee", "James Davidson"],
+    "year": 2019,
+    "url": "https://proceedings.mlr.press/v97/hafner19a.html",
+    "type": "conference paper",
+    "lineage": "latent dynamics / online planning from pixels",
+    "license_note": "PMLR papers are openly accessible; check the volume's stated license before reproducing a figure and provide full attribution."
+  },
+  {
+    "id": "muzero-2020",
+    "title": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model",
+    "authors": ["Julian Schrittwieser", "Ioannis Antonoglou", "Thomas Hubert", "Karen Simonyan", "Laurent Sifre", "Simon Schmitt", "Arthur Guez", "Edward Lockhart", "Demis Hassabis", "Thore Graepel", "Timothy Lillicrap", "David Silver"],
+    "year": 2020,
+    "url": "https://www.nature.com/articles/s41586-020-03051-4",
+    "type": "journal paper",
+    "lineage": "value-equivalent world model / planning without reconstructing observations",
+    "license_note": "Check the article's current Rights and Permissions section. Citation does not imply permission to reuse Nature figures."
+  },
+  {
+    "id": "dreamerv3-2025",
+    "title": "Mastering Diverse Control Tasks through World Models",
+    "authors": ["Danijar Hafner", "Jurgis Pasukonis", "Jimmy Ba", "Timothy Lillicrap"],
+    "year": 2025,
+    "url": "https://www.nature.com/articles/s41586-025-08744-2",
+    "type": "journal paper",
+    "lineage": "PlaNet → Dreamer → DreamerV2 → DreamerV3 / imagination-based policy learning",
+    "license_note": "The Nature article is CC BY 4.0. Attribute authors, article, source link and license; state any crop, annotation, or redraw."
+  },
+  {
+    "id": "gaia1-2023",
+    "title": "GAIA-1: A Generative World Model for Autonomous Driving",
+    "authors": ["Anthony Hu", "Lloyd Russell", "Hudson Yeo", "Zak Murez", "George Fedoseev", "Alex Kendall", "Jamie Shotton", "Gianluca Corrado"],
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2309.17080",
+    "type": "technical report",
+    "lineage": "generative world models / autonomous driving / video + text + action",
+    "license_note": "Cite the report. Verify its arXiv or publisher license before copying media or figures from the paper/project page."
+  },
+  {
+    "id": "genie-2024",
+    "title": "Genie: Generative Interactive Environments",
+    "authors": ["Jake Bruce", "Michael Dennis", "Ashley Edwards", "Jack Parker-Holder", "Yuge Shi", "Edward Hughes", "Matthew Lai", "Aditi Mavalankar", "Richie Steigerwald", "Chris Apps", "Yusuf Aytar", "Sarah Bechtle", "Feryal Behbahani", "Stephanie Chan", "Nicolas Heess", "Lucy Gonzalez", "Simon Osindero", "Sherjil Ozair", "Scott Reed", "Jingwei Zhang", "Konrad Zolna", "Jeff Clune", "Nando de Freitas", "Satinder Singh", "Tim Rocktäschel"],
+    "year": 2024,
+    "url": "https://deepmind.google/research/publications/60474/",
+    "type": "technical report",
+    "lineage": "generative interactive world / learned latent actions",
+    "license_note": "Citation only unless the linked paper or media asset explicitly grants reuse. Google/DeepMind page media must not be assumed open-licensed."
+  },
+  {
+    "id": "sora-world-sim-2024",
+    "title": "Video Generation Models as World Simulators",
+    "authors": ["Tim Brooks", "Bill Peebles", "Connor Holmes", "Will DePue", "Yufei Guo", "Li Jing", "David Schnurr", "Joe Taylor", "Troy Luhman", "Eric Luhman", "Clarence Ng", "Ricky Wang", "Aditya Ramesh"],
+    "year": 2024,
+    "url": "https://openai.com/index/video-generation-models-as-world-simulators/",
+    "type": "technical report",
+    "lineage": "generative video / proposed path toward physical-world simulators",
+    "license_note": "Citation only unless OpenAI's asset terms explicitly permit reuse. Prefer original diagrams and paraphrase both capabilities and documented limitations."
+  },
+  {
+    "id": "cosmos1-2025",
+    "title": "Cosmos World Foundation Model Platform for Physical AI",
+    "authors": ["NVIDIA and contributors"],
+    "year": 2025,
+    "url": "https://research.nvidia.com/publication/2025-01_cosmos-world-foundation-model-platform-physical-ai",
+    "type": "technical report and platform",
+    "lineage": "world foundation models / physical AI",
+    "license_note": "Paper, code, weights, and webpage assets can have different licenses. Check each asset independently before reuse."
+  },
+  {
+    "id": "genie3-2025",
+    "title": "Genie 3: A New Frontier for World Models",
+    "authors": ["Google DeepMind"],
+    "year": 2025,
+    "url": "https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/",
+    "type": "research announcement",
+    "lineage": "Genie → real-time promptable interactive world generation",
+    "license_note": "Research announcement, not a peer-reviewed paper. Cite capability and limitation claims to this page; do not download or reuse its media without explicit permission."
+  },
+  {
+    "id": "cosmos3-2026",
+    "title": "Cosmos 3: Omnimodal World Models for Physical AI",
+    "authors": ["NVIDIA and contributors"],
+    "year": 2026,
+    "url": "https://research.nvidia.com/labs/cosmos-lab/cosmos3/",
+    "type": "technical report and model release",
+    "lineage": "Cosmos → unified language, image, video, audio and action world model",
+    "license_note": "Technical report as of the research cutoff. Check paper, code, model and media licenses separately; the existence of open weights does not license webpage imagery."
+  }
+]
