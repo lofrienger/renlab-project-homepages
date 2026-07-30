@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-CN" translate="no">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="从 JEPA 的直觉、架构与模型谱系出发，理解它如何走向能够观察、预测和规划的 World Model。"
+      content="A visual guide to JEPA, its architectural variants, and the transition from predictive representations to action-conditioned world models."
     />
     <meta name="theme-color" content="#ffffff" />
     <title>JEPA → World · From Representation to Action</title>
@@ -14,12 +14,12 @@
     <script src="script.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到正文</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <div class="read-progress" aria-hidden="true"><span data-progress></span></div>
 
     <header class="site-header" data-header>
       <div class="shell nav-wrap">
-        <a class="brand" href="#top" aria-label="JEPA to World 首页">
+        <a class="brand" href="#top" aria-label="JEPA to World home">
           <span class="brand-symbol" aria-hidden="true">
             <i></i><i></i><i></i>
           </span>
@@ -31,10 +31,10 @@
 
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
           <span></span><span></span>
-          <b class="sr-only">打开导航</b>
+          <b class="sr-only">Open navigation</b>
         </button>
 
-        <nav class="site-nav" id="site-nav" aria-label="章节导航">
+        <nav class="site-nav" id="site-nav" aria-label="Section navigation">
           <a href="#quickstart">JEPA in 60s</a>
           <a href="#anatomy">Anatomy</a>
           <a href="#family">Family</a>
@@ -58,20 +58,20 @@
               <em>not every pixel.</em>
             </h1>
             <p class="hero-lead">
-              <strong>JEPA</strong> 不执着于还原世界的每个细节。它学习从当前的抽象状态，
-              预测另一个区域、模态或未来时刻的<strong>表征</strong>——然后把这种能力逐步扩展为
-              理解、预测和行动。
+              <strong>JEPA</strong> learns by predicting representations, not by reconstructing
+              every observable detail. That principle can support perception and forecasting,
+              but action requires additional dynamics, objectives, and planning machinery.
             </p>
             <div class="hero-actions">
               <a class="button primary" href="#quickstart">
-                60 秒看懂 JEPA <span aria-hidden="true">↓</span>
+                Understand JEPA in 60 seconds <span aria-hidden="true">↓</span>
               </a>
-              <a class="button secondary" href="#bridge">它何时成为 World Model？</a>
+              <a class="button secondary" href="#bridge">When does it become a world model?</a>
             </div>
-            <div class="hero-capabilities" aria-label="世界模型的三项核心能力">
-              <div><b>01</b><strong>Understand</strong><span>把观察压缩成有用状态</span></div>
-              <div><b>02</b><strong>Predict</strong><span>推演世界与行动的后果</span></div>
-              <div><b>03</b><strong>Act</strong><span>比较未来并选择行动</span></div>
+            <div class="hero-capabilities" aria-label="Three capabilities of an actionable world model">
+              <div><b>01</b><strong>Represent</strong><span>Compress observations into useful state</span></div>
+              <div><b>02</b><strong>Predict</strong><span>Forecast dynamics and action outcomes</span></div>
+              <div><b>03</b><strong>Act</strong><span>Compare futures and choose an action</span></div>
             </div>
           </div>
 
@@ -79,7 +79,7 @@
             <div class="hero-image-frame">
               <img
                 src="assets/images/hero-jepa-world.jpg"
-                alt="一个球的物理状态被编码成潜在表征，并分支为三种可能未来"
+                alt="A ball is encoded from a physical observation into a latent state that branches into several possible futures"
               />
               <span class="image-label label-observe">OBSERVE</span>
               <span class="image-label label-encode">ENCODE</span>
@@ -92,19 +92,21 @@
             </div>
             <figcaption>
               <b>From observation to possible futures.</b>
-              原创概念图：物理观察被压缩为潜在状态，再用于预测不同后续。
+              Original concept illustration: an observation becomes a latent state from which
+              several plausible continuations can be predicted.
             </figcaption>
           </figure>
         </div>
 
         <div class="shell definition-strip reveal">
-          <p class="definition-question">JEPA 到底是什么？</p>
+          <p class="definition-question">What exactly is a JEPA?</p>
           <p>
             <strong>J</strong>oint-<strong>E</strong>mbedding
-            <strong>P</strong>redictive <strong>A</strong>rchitecture：
-            <mark>在联合表征空间中进行预测的架构原则</mark>，而不是某一个固定模型。
+            <strong>P</strong>redictive <strong>A</strong>rchitecture:
+            <mark>an architectural principle for prediction in representation space</mark>,
+            not one fixed model.
           </p>
-          <a href="#anatomy">拆开来看 <span aria-hidden="true">↘</span></a>
+          <a href="#anatomy">Inspect the architecture <span aria-hidden="true">↘</span></a>
         </div>
       </section>
 
@@ -113,16 +115,16 @@
           <header class="section-heading split reveal">
             <div>
               <p class="section-tag">01 · JEPA IN 60 SECONDS</p>
-              <h2>同样是“预测”，<br />真正不同的是<strong>预测空间</strong>。</h2>
+              <h2>Prediction is not one task.<br />The decisive choice is the <strong>prediction space</strong>.</h2>
             </div>
             <p>
-              假设模型看到一只球滚向桌边。未来的纹理、阴影和精确轨迹有很多可能；
-              但“球离开支撑面后下落”是更稳定、更有用的结构。
+              Consider a ball approaching the edge of a table. Its exact texture, shadow, and
+              trajectory are uncertain, while the transition from support to falling is more stable.
             </p>
           </header>
 
           <div class="prediction-lab reveal">
-            <div class="prediction-tabs" role="tablist" aria-label="切换预测目标">
+            <div class="prediction-tabs" role="tablist" aria-label="Select a prediction target">
               <button
                 type="button"
                 role="tab"
@@ -132,7 +134,7 @@
               >
                 <span>01</span>
                 <b>Pixel</b>
-                <small>重建原始观察</small>
+                <small>Reconstruct observations</small>
               </button>
               <button
                 type="button"
@@ -143,7 +145,7 @@
               >
                 <span>02</span>
                 <b>Token</b>
-                <small>生成离散符号</small>
+                <small>Generate discrete symbols</small>
               </button>
               <button
                 class="active"
@@ -155,7 +157,7 @@
               >
                 <span>03</span>
                 <b>Embedding</b>
-                <small>预测抽象状态</small>
+                <small>Predict abstract state</small>
               </button>
             </div>
 
@@ -191,23 +193,23 @@
 
               <div class="stage-copy" id="prediction-copy" aria-live="polite">
                 <p class="mini-label" data-prediction-kicker>JEPA'S CHOICE</p>
-                <h3 data-prediction-title>预测 meaning，而不是唯一画面。</h3>
+                <h3 data-prediction-title>Predict the state that matters, not one exact image.</h3>
                 <p data-prediction-body>
-                  JEPA 让 predictor 对齐目标区域的 embedding。它可以忽略不可预测的像素细节，
-                  把容量留给物体、姿态、运动和语义关系。
+                  A JEPA predictor estimates a target embedding from context. The objective can
+                  discount unpredictable appearance while preserving objects, motion, pose, and relations.
                 </p>
                 <div class="prediction-facts">
                   <div>
-                    <span>目标</span>
-                    <b data-prediction-target>连续潜在表征</b>
+                    <span>Target</span>
+                    <b data-prediction-target>Continuous latent representation</b>
                   </div>
                   <div>
-                    <span>优势</span>
-                    <b data-prediction-strength>抽象、语义、效率</b>
+                    <span>Strength</span>
+                    <b data-prediction-strength>Abstraction, semantics, efficiency</b>
                   </div>
                   <div>
-                    <span>代价</span>
-                    <b data-prediction-cost>预测不易直接看见</b>
+                    <span>Trade-off</span>
+                    <b data-prediction-cost>Predictions are not directly observable</b>
                   </div>
                 </div>
               </div>
@@ -219,25 +221,25 @@
               <span>01</span>
               <div class="move-glyph mask-glyph" aria-hidden="true"><i></i></div>
               <h3>Hide</h3>
-              <p>从图像、视频、音频或另一模态中选出 context 与 target。</p>
+              <p>Sample a context and a target from an image, video, audio signal, or another modality.</p>
             </article>
             <article>
               <span>02</span>
               <div class="move-glyph encode-glyph" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>Encode</h3>
-              <p>两个 encoder 把原始输入映射到可比较的联合表征空间。</p>
+              <p>Map both views into a shared representation space with context and target encoders.</p>
             </article>
             <article>
               <span>03</span>
               <div class="move-glyph predict-glyph" aria-hidden="true"><i></i><i></i></div>
               <h3>Predict</h3>
-              <p>predictor 根据 context 表征和位置信息预测 target 表征。</p>
+              <p>Predict the target representation from context, position, mask, or action information.</p>
             </article>
             <article>
               <span>04</span>
               <div class="move-glyph match-glyph" aria-hidden="true"><i></i><i></i></div>
               <h3>Match</h3>
-              <p>拉近预测与 teacher target；同时防止所有输入坍塌成同一个向量。</p>
+              <p>Align the prediction with the teacher target while preventing representation collapse.</p>
             </article>
           </div>
         </div>
@@ -247,14 +249,14 @@
         <div class="shell">
           <header class="section-heading centered reveal">
             <p class="section-tag">02 · ANATOMY OF JEPA</p>
-            <h2>两个 encoder，一个 predictor，<br />以及一个不能被忽略的问题。</h2>
+            <h2>Two encoders, one predictor,<br />and a failure mode that cannot be ignored.</h2>
             <p>
-              点击架构中的模块，查看它做什么、训练时如何更新，以及常见的误解。
+              Select a component to see its role, update rule, and the misconception most often attached to it.
             </p>
           </header>
 
           <div class="anatomy-workbench reveal">
-            <div class="architecture" aria-label="JEPA 架构交互图">
+            <div class="architecture" aria-label="Interactive JEPA architecture diagram">
               <div class="architecture-lane context-lane">
                 <span class="lane-name">ONLINE PATH</span>
                 <button class="arch-node input-node" type="button" data-arch="context">
@@ -297,18 +299,18 @@
 
             <aside class="architecture-notes" aria-live="polite">
               <p class="mini-label" data-arch-label>PREDICTOR</p>
-              <h3 data-arch-title>真正执行“从已知推向未知”的模块。</h3>
+              <h3 data-arch-title>The module that predicts beyond what is observed.</h3>
               <p data-arch-body>
-                Predictor 接收 context embedding，并利用 target 的位置、mask 或动作条件，
-                输出预测的 target embedding。它不是 pixel decoder。
+                The predictor maps a context embedding to a target embedding, conditioned on
+                target position, masking information, or an action. It is not a pixel decoder.
               </p>
               <div class="arch-detail">
-                <span>更新方式</span>
-                <b data-arch-update>通过预测损失反向传播</b>
+                <span>Updated by</span>
+                <b data-arch-update>Backpropagation through the predictive objective</b>
               </div>
               <div class="arch-detail">
-                <span>容易误解为</span>
-                <b data-arch-myth>“把遮挡像素补回来”</b>
+                <span>Common misconception</span>
+                <b data-arch-myth>“It reconstructs the hidden pixels”</b>
               </div>
             </aside>
           </div>
@@ -342,39 +344,43 @@
             </div>
             <div>
               <p class="mini-label">THE TRIVIAL SOLUTION</p>
-              <h3>如果所有输入都输出同一个向量，预测误差也可以是零。</h3>
+              <h3>A constant representation can achieve zero predictive error.</h3>
               <p>
-                这叫 <strong>representation collapse</strong>。I/V-JEPA 使用 EMA teacher 与
-                stop-gradient 等设计；LeJEPA 和 LeWorldModel 则用
-                <strong>SIGReg</strong> 约束潜在分布。防坍塌不是实现细节，而是 JEPA 能否学习的前提。
+                This degenerate solution is <strong>representation collapse</strong>. I-JEPA and
+                V-JEPA use an EMA target encoder and stop-gradient. LeJEPA and LeWorldModel instead
+                constrain the latent distribution with <strong>SIGReg</strong>. Anti-collapse design
+                is a prerequisite for useful learning, not a minor implementation detail.
               </p>
             </div>
           </div>
 
           <div class="myth-grid reveal">
             <details>
-              <summary><span>01</span>Latent prediction 等于物理理解？</summary>
+              <summary><span>01</span>Does latent prediction imply physical understanding?</summary>
               <p>
-                不等于。它鼓励模型保留可预测结构，但因果性、长期一致性和可干预性仍需要专门的数据与评估。
+                No. It rewards predictable structure, while causal validity, long-horizon consistency,
+                and intervention sensitivity require dedicated data and evaluation.
               </p>
             </details>
             <details>
-              <summary><span>02</span>JEPA 永远不用对比损失？</summary>
+              <summary><span>02</span>Do JEPAs never use contrastive objectives?</summary>
               <p>
-                不准确。I/V-JEPA 不依赖 negatives；但 VL-JEPA 为视觉与文本 embedding 对齐使用了双向
-                InfoNCE。
+                Not universally. I-JEPA and V-JEPA do not rely on negative pairs, whereas VL-JEPA
+                uses bidirectional InfoNCE to align visual and textual embeddings.
               </p>
             </details>
             <details>
-              <summary><span>03</span>Non-generative 表示不能生成？</summary>
+              <summary><span>03</span>Does “non-generative” mean generation is impossible?</summary>
               <p>
-                它只表示主训练目标不重建原始数据。离线 decoder 仍可用于可视化，VL-JEPA 也能按需解码文本。
+                No. It means the primary objective does not reconstruct raw observations. A separate
+                decoder may still visualize latents, and VL-JEPA can decode text when needed.
               </p>
             </details>
             <details>
-              <summary><span>04</span>所有叫 JEPA 的模型都属于 Meta？</summary>
+              <summary><span>04</span>Is every model named JEPA a Meta project?</summary>
               <p>
-                JEPA 已成为通用研究范式。页面会明确区分 Meta FAIR 主线、合作者工作与独立扩展。
+                No. JEPA has become a broader research paradigm. This atlas distinguishes the FAIR
+                lineage from collaborations and independent extensions.
               </p>
             </details>
           </div>
@@ -386,16 +392,16 @@
           <header class="section-heading split reveal">
             <div>
               <p class="section-tag">03 · JEPA FAMILY ATLAS</p>
-              <h2>同一原则，<br />遇见不同模态与任务。</h2>
+              <h2>One predictive principle,<br />adapted across modalities and tasks.</h2>
             </div>
             <p>
-              这里展示的是代表性谱系而非所有带有“JEPA”名称的论文。筛选模态，点击卡片即可比较其预测对象、
-              训练信号与 World Model 程度。
+              This is a representative map rather than an exhaustive list of papers named JEPA.
+              Filter by modality, then compare prediction targets, learning signals, and world-model capability.
             </p>
           </header>
 
           <div class="family-toolbar reveal">
-            <div class="family-filters" role="group" aria-label="按模态筛选 JEPA">
+            <div class="family-filters" role="group" aria-label="Filter JEPA models by modality">
               <button class="active" type="button" data-family-filter="all">All</button>
               <button type="button" data-family-filter="image">Image</button>
               <button type="button" data-family-filter="video">Video</button>
@@ -416,84 +422,84 @@
               <span class="card-year">2023</span><span class="lineage-badge">FAIR</span>
               <div class="family-icon image-icon" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>I-JEPA</h3>
-              <p>从分布式 context 预测图像大块区域的 latent representation。</p>
+              <p>Predict representations of large image regions from a distributed context block.</p>
               <small>IMAGE · STATE ABSTRACTION</small>
             </button>
             <button class="family-card extension-line" type="button" data-family="mcjepa" data-category="video image">
               <span class="card-year">2023</span><span class="lineage-badge">EXTENSION</span>
               <div class="family-icon motion-icon" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>MC-JEPA</h3>
-              <p>联合学习 visual content 与 motion / optical-flow cues。</p>
+              <p>Jointly learn visual content and motion through optical-flow supervision.</p>
               <small>IMAGE + MOTION</small>
             </button>
             <button class="family-card extension-line" type="button" data-family="ajepa" data-category="audio">
               <span class="card-year">2023</span><span class="lineage-badge">EXTENSION</span>
               <div class="family-icon audio-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
               <h3>A-JEPA</h3>
-              <p>在 Mel-spectrogram 上预测被遮挡时频区域的表征。</p>
+              <p>Predict masked time-frequency representations in a Mel spectrogram.</p>
               <small>AUDIO · REPRESENTATION</small>
             </button>
             <button class="family-card core-line" type="button" data-family="vjepa" data-category="video">
               <span class="card-year">2024</span><span class="lineage-badge">FAIR</span>
               <div class="family-icon video-icon" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>V-JEPA</h3>
-              <p>在视频中预测大面积 masked spatiotemporal tubelets。</p>
+              <p>Predict heavily masked spatiotemporal tubelets in video.</p>
               <small>VIDEO · OBSERVATIONAL DYNAMICS</small>
             </button>
             <button class="family-card extension-line" type="button" data-family="pointjepa" data-category="3d">
               <span class="card-year">2024</span><span class="lineage-badge">EXTENSION</span>
               <div class="family-icon point-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
               <h3>Point / 3D-JEPA</h3>
-              <p>把 masked latent prediction 扩展到点云与三维场景。</p>
+              <p>Extend masked latent prediction to point clouds and 3D scenes.</p>
               <small>3D · SPATIAL STATE</small>
             </button>
             <button class="family-card core-line" type="button" data-family="vjepa2" data-category="video multimodal">
               <span class="card-year">2025</span><span class="lineage-badge">FAIR</span>
               <div class="family-icon scale-icon" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>V-JEPA 2</h3>
-              <p>把 action-free video pretraining 扩展到百万小时规模。</p>
+              <p>Scale action-free video pretraining beyond one million hours.</p>
               <small>VIDEO · FOUNDATION MODEL</small>
             </button>
             <button class="family-card frontier-line" type="button" data-family="vjepa2ac" data-category="video action">
               <span class="card-year">2025</span><span class="lineage-badge">ACTION</span>
               <div class="family-icon action-icon" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>V-JEPA 2-AC</h3>
-              <p>加入动作条件 predictor，并在 latent space 中用 MPC 规划。</p>
+              <p>Add an action-conditioned predictor and plan with MPC in latent space.</p>
               <small>VIDEO + ACTION · PLANNING</small>
             </button>
             <button class="family-card core-line" type="button" data-family="vljepa" data-category="multimodal video">
               <span class="card-year">2025</span><span class="lineage-badge">FAIR</span>
               <div class="family-icon language-icon" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>VL-JEPA</h3>
-              <p>预测目标文本的连续 embedding，并在需要时才解码。</p>
+              <p>Predict a continuous target-text embedding and decode only when needed.</p>
               <small>VISION + LANGUAGE</small>
             </button>
             <button class="family-card extension-line" type="button" data-family="lejepa" data-category="image multimodal">
               <span class="card-year">2025</span><span class="lineage-badge">THEORY</span>
               <div class="family-icon gaussian-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
               <h3>LeJEPA</h3>
-              <p>用 SIGReg 让 embedding 接近各向同性高斯，简化防坍塌。</p>
+              <p>Use SIGReg to regularize embeddings toward an isotropic Gaussian distribution.</p>
               <small>STABILITY · THEORY</small>
             </button>
             <button class="family-card core-line" type="button" data-family="vjepa21" data-category="image video">
               <span class="card-year">2026</span><span class="lineage-badge">FAIR</span>
               <div class="family-icon dense-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
               <h3>V-JEPA 2.1</h3>
-              <p>通过 dense predictive loss 与 deep supervision 改善空间细节。</p>
+              <p>Recover spatial detail through dense predictive loss and deep supervision.</p>
               <small>VIDEO · DENSE FEATURES</small>
             </button>
             <button class="family-card frontier-line" type="button" data-family="lewm" data-category="image video action">
               <span class="card-year">2026</span><span class="lineage-badge">ACTION</span>
               <div class="family-icon world-icon" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>LeWorldModel</h3>
-              <p>从像素稳定端到端学习 action-conditioned latent dynamics。</p>
+              <p>Learn action-conditioned latent dynamics end to end from pixels.</p>
               <small>WORLD MODEL · CONTROL</small>
             </button>
             <button class="family-card frontier-line" type="button" data-family="causaljepa" data-category="image action">
               <span class="card-year">2026</span><span class="lineage-badge">FRONTIER</span>
               <div class="family-icon object-icon" aria-hidden="true"><i></i><i></i><i></i></div>
               <h3>Causal-JEPA</h3>
-              <p>从 patch masking 走向 object-level relational prediction。</p>
+              <p>Move from patch masking to object-level relational prediction.</p>
               <small>OBJECTS · RELATIONS</small>
             </button>
           </div>
@@ -504,17 +510,17 @@
                 <p class="mini-label" data-family-meta>2023 · IMAGE · FAIR CORE LINE</p>
                 <h3 data-family-title>I-JEPA</h3>
                 <p data-family-summary>
-                  第一个被系统验证的 JEPA 图像模型：从一个分布式 context block，
-                  预测同一图像中多个大尺度 target blocks 的表征。
+                  The first extensively validated image JEPA predicts representations of several
+                  large target blocks from one distributed context block in the same image.
                 </p>
               </div>
               <a data-family-link href="https://arxiv.org/abs/2301.08243">Primary source ↗</a>
             </div>
             <div class="family-detail-grid">
-              <div><span>预测对象</span><b data-family-target>图像 target blocks 的 patch embeddings</b></div>
-              <div><span>训练信号</span><b data-family-signal>无标签图像 · EMA teacher · L2 alignment</b></div>
-              <div><span>World Model 程度</span><b data-family-world>静态空间中的 primitive state model</b></div>
-              <div><span>关键局限</span><b data-family-limit>没有时间转移、动作条件或规划闭环</b></div>
+              <div><span>Prediction target</span><b data-family-target>Patch embeddings from target image blocks</b></div>
+              <div><span>Learning signal</span><b data-family-signal>Unlabeled images · EMA target encoder · L2 alignment</b></div>
+              <div><span>World-model capability</span><b data-family-world>Primitive spatial state representation</b></div>
+              <div><span>Key limitation</span><b data-family-limit>No temporal transition, action conditioning, or planning loop</b></div>
             </div>
           </article>
         </div>
@@ -524,15 +530,15 @@
         <div class="shell">
           <header class="section-heading centered reveal">
             <p class="section-tag">04 · FROM JEPA TO WORLD MODEL</p>
-            <h2>会预测表征，<br />还不等于会在世界中行动。</h2>
+            <h2>Predictive representations<br />do not yet make an acting world model.</h2>
             <p>
-              World Model 不是“能生成视频”的同义词。它要把观察压缩为状态，并预测世界如何演化、
-              行动会造成什么后果，最终支持理解、规划或控制。
+              A world model is not synonymous with video generation. It represents state,
+              predicts how that state evolves, and supports reasoning about the consequences of action.
             </p>
           </header>
 
           <div class="ladder reveal">
-            <div class="ladder-steps" role="tablist" aria-label="JEPA 到世界模型的四级阶梯">
+            <div class="ladder-steps" role="tablist" aria-label="Four levels from JEPA to an actionable world model">
               <button class="active" type="button" role="tab" aria-selected="true" data-ladder="state">
                 <span>LEVEL 01</span><b>State abstraction</b><small>What is here?</small>
               </button>
@@ -559,10 +565,10 @@
                 <div class="planner-loop"><i></i><span>goal / cost / value</span></div>
               </div>
               <p class="mini-label" data-ladder-kicker>LEVEL 01 · REPRESENT THE WORLD</p>
-              <h3 data-ladder-title>先获得一个紧凑、有意义的“世界状态”。</h3>
+              <h3 data-ladder-title>Begin with a compact and useful representation of state.</h3>
               <p data-ladder-body>
-                I-JEPA、A-JEPA 和 3D-JEPA 从局部预测中学习稳定表征。它们可以成为下游系统的感知基础，
-                但还不能 rollout 时间，也不能回答动作后果。
+                I-JEPA, A-JEPA, and 3D-JEPA learn stable representations through contextual
+                prediction. They can support perception, but they do not model temporal or action-conditioned transitions.
               </p>
               <div class="ladder-checks">
                 <span data-check="state" class="yes">✓ latent state</span>
@@ -580,39 +586,40 @@
           <div class="bridge-thesis reveal">
             <p>THE DECISIVE TRANSITION · AN INTERFACE, NOT A GUARANTEE</p>
             <h3 translate="no">
-              <span>观察动态</span>
+              <span>Observational dynamics</span>
               <i lang="en">history → possible next state</i>
-              <b>＋ 显式动作条件</b>
+              <b>＋ explicit action conditioning</b>
               <i lang="en">(state, candidate action) → possible future state</i>
             </h3>
             <p class="bridge-explanation">
-              加入显式动作条件后，模型不再只预测“通常接下来会发生什么”，而能比较
-              “采取不同候选动作时，后续可能怎样”。这是 <strong>what-if planning</strong>
-              的必要接口，但不自动保证因果正确。
+              Explicit action conditioning changes the query from “what usually happens next?”
+              to “what may follow each candidate action?” This interface enables
+              <strong>what-if planning</strong>, but it does not by itself establish causal validity.
             </p>
             <div class="causal-levels">
               <article>
                 <span>01 · CONDITION</span>
                 <code translate="no">p(s′ | s, a)</code>
-                <b>条件预测</b>
-                <small>历史数据中，处于状态 s 并执行 a 时，随后通常发生什么？</small>
+                <b>Conditional prediction</b>
+                <small>In the data, what usually follows state s when action a is recorded?</small>
               </article>
               <article>
                 <span>02 · INTERVENTION</span>
                 <code translate="no">p(s′ | s, do(a))</code>
-                <b>因果干预</b>
-                <small>如果主动施加动作 a，会造成什么？需要状态充分、动作覆盖与混杂控制。</small>
+                <b>Causal intervention</b>
+                <small>What follows when action a is deliberately applied? State sufficiency, action coverage, and confounding now matter.</small>
               </article>
               <article>
                 <span>03 · COUNTERFACTUAL</span>
                 <code translate="no">what if a′, given what happened?</code>
-                <b>严格反事实</b>
-                <small>已知同一个案例实际发生的结果，若当时改做 a′，它本会怎样？要求更强的因果假设。</small>
+                <b>Counterfactual inference</b>
+                <small>Given what happened in one case, what would have happened under a′? This requires stronger causal assumptions.</small>
               </article>
             </div>
             <p class="causal-note">
-              在充分观测、动作由智能体主动施加的 MDP 假设下，动作条件转移可作为规划模型；
-              离线观察数据或部分可观测环境则不能默认满足这一点。
+              Under a fully observed Markov decision process with agent-executed actions,
+              action-conditioned transitions can support planning. Offline observational data
+              and partial observability do not automatically satisfy those assumptions.
               <a href="https://arxiv.org/abs/2506.09985">V-JEPA 2 ↗</a>
               <a href="https://arxiv.org/abs/2012.14228">Causal World Models ↗</a>
             </p>
@@ -621,52 +628,52 @@
           <div class="comparison-wrap reveal">
             <div class="comparison-intro">
               <p class="mini-label">FOUR WAYS TO MODEL A WORLD</p>
-              <h3>它们不是简单的新旧替代关系，而是选择保留不同的信息。</h3>
+              <h3>These approaches are not successive replacements. Each preserves different information for a different purpose.</h3>
             </div>
             <div class="table-scroll" tabindex="0">
               <table>
                 <thead>
                   <tr>
-                    <th>路线</th>
-                    <th>主要预测空间</th>
-                    <th>必须重建画面？</th>
-                    <th>如何行动</th>
-                    <th>最强项</th>
-                    <th>典型盲点</th>
+                    <th>Approach</th>
+                    <th>Primary prediction space</th>
+                    <th>Reconstructs observations?</th>
+                    <th>Action mechanism</th>
+                    <th>Primary strength</th>
+                    <th>Typical blind spot</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th>Generative simulator</th>
                     <td>pixels / decodable video latent</td>
-                    <td><span class="table-yes">通常是</span></td>
+                    <td><span class="table-yes">Usually</span></td>
                     <td>action-conditioned generation</td>
-                    <td>可视模拟、合成数据</td>
-                    <td>视觉真实不保证因果正确</td>
+                    <td>Visual simulation and synthetic data</td>
+                    <td>Visual realism does not ensure causal validity</td>
                   </tr>
                   <tr>
                     <th>PlaNet / Dreamer</th>
                     <td>stochastic latent + reward</td>
-                    <td>训练时通常有 decoder</td>
+                    <td>Usually, during training</td>
                     <td>MPC / imagined actor–critic</td>
-                    <td>数据高效的控制</td>
-                    <td>模型误差可能被 policy 利用</td>
+                    <td>Data-efficient control</td>
+                    <td>The policy may exploit model error</td>
                   </tr>
                   <tr>
                     <th>MuZero</th>
                     <td>reward / policy / value state</td>
-                    <td><span class="table-no">否</span></td>
+                    <td><span class="table-no">No</span></td>
                     <td>MCTS</td>
-                    <td>保留决策所需信息</td>
-                    <td>任务监督强、潜在状态难解释</td>
+                    <td>Retains information needed for decisions</td>
+                    <td>Strong task supervision and opaque latent state</td>
                   </tr>
                   <tr class="highlight-row">
                     <th>JEPA / V-JEPA 2</th>
                     <td>target embedding</td>
-                    <td><span class="table-no">否</span></td>
-                    <td>需加入 action + goal + MPC</td>
-                    <td>无标签表征与抽象预测</td>
-                    <td>预测难可视化；普通 JEPA 非控制器</td>
+                    <td><span class="table-no">No</span></td>
+                    <td>Requires actions, goals, and a planner</td>
+                    <td>Self-supervised representation learning</td>
+                    <td>Latent predictions are opaque; a JEPA alone is not a controller</td>
                   </tr>
                 </tbody>
               </table>
@@ -683,12 +690,12 @@
               <h2>Past · Now · Future</h2>
             </div>
             <p>
-              过去的问题是“智能体能否学习一个模型”；现在的问题是“一个模型能否跨世界理解、模拟与行动”；
-              未来取决于这些想象是否因果、校准并且安全。
+              The field moved from asking whether an agent can learn dynamics to asking whether
+              one model can represent, simulate, and act across environments. Reliability is now the central constraint.
             </p>
           </header>
 
-          <div class="era-tabs reveal" role="tablist" aria-label="切换世界模型时代">
+          <div class="era-tabs reveal" role="tablist" aria-label="Select an era of world-model research">
             <button class="active" type="button" role="tab" aria-selected="true" data-era="past">
               <span>1990—2023</span><b>Past</b><small>Learning to imagine</small>
             </button>
@@ -704,41 +711,41 @@
             <section class="era-panel active" data-era-panel="past">
               <div class="era-summary">
                 <p class="mini-label">PAST · THE CENTRAL IDEA</p>
-                <h3>不必反复试错；先在内部模型里“想一想”。</h3>
+                <h3>Learn from experience, then improve through imagined experience.</h3>
                 <p>
-                  三十多年里，World Model 从小型控制环境的 learned dynamics，
-                  发展成能从像素学习并在 latent space 中进行想象与规划的系统。
+                  Across three decades, learned dynamics evolved from compact control models
+                  into systems that learn from pixels and plan through latent trajectories.
                 </p>
               </div>
               <div class="history-line">
                 <article>
                   <span>1990</span><b>Dyna</b>
-                  <p>真实经验学习模型，再用模拟经验更新策略。</p>
+                  <p>Learn a model from real experience, then update the policy with simulated experience.</p>
                   <a href="https://doi.org/10.1016/B978-1-55860-141-3.50030-4">Sutton ↗</a>
                 </article>
                 <article>
                   <span>2018</span><b>World Models</b>
-                  <p>VAE 压缩观察，MDN-RNN 预测动态，controller 在“梦”中训练。</p>
+                  <p>A VAE compresses observations, an MDN-RNN predicts dynamics, and a controller trains inside the learned model.</p>
                   <a href="https://worldmodels.github.io/">Ha &amp; Schmidhuber ↗</a>
                 </article>
                 <article>
                   <span>2019</span><b>PlaNet</b>
-                  <p>从像素学习 RSSM，并通过 CEM 在 latent future 中在线规划。</p>
+                  <p>Learn a recurrent state-space model from pixels and plan online with CEM over latent futures.</p>
                   <a href="https://arxiv.org/abs/1811.04551">Hafner et al. ↗</a>
                 </article>
                 <article>
                   <span>2020</span><b>Dreamer</b>
-                  <p>不再每一步搜索，而是在 imagined trajectories 中训练 actor–critic。</p>
+                  <p>Train an actor-critic from imagined trajectories instead of searching at every decision.</p>
                   <a href="https://arxiv.org/abs/1912.01603">Dreamer ↗</a>
                 </article>
                 <article>
                   <span>2020</span><b>MuZero</b>
-                  <p>不重建环境，只预测 tree search 所需的 reward、policy 与 value。</p>
+                  <p>Predict the reward, policy, and value required by tree search without reconstructing the environment.</p>
                   <a href="https://arxiv.org/abs/1911.08265">MuZero ↗</a>
                 </article>
                 <article>
                   <span>2023 / 25</span><b>DreamerV3</b>
-                  <p>一套超参数跨 150+ 任务，并从零在 Minecraft 中获得钻石。</p>
+                  <p>Use one configuration across more than 150 tasks, including collecting diamonds in Minecraft from scratch.</p>
                   <a href="https://arxiv.org/abs/2301.04104">DreamerV3 ↗</a>
                 </article>
               </div>
@@ -747,21 +754,22 @@
                   href="assets/figures/world-models-vmc-overview.png"
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="在新标签页查看 World Models 原始架构插图"
+                  aria-label="Open the original World Models architecture figure in a new tab"
                 >
                   <img
                     src="assets/figures/world-models-vmc-overview.png"
                     loading="lazy"
-                    alt="World Models 的 V、M、C 三组件架构：视觉模型压缩观察，记忆模型预测动态，控制器选择动作"
+                    alt="The V, M, and C components of World Models: a vision model compresses observations, a memory model predicts dynamics, and a controller selects actions"
                   />
                   <span>Open full figure ↗</span>
                 </a>
                 <figcaption>
-                  <b>一张定义时代的架构图。</b>
-                  V（Vision）把像素压缩为 latent code，M（Memory）预测动态，C（Controller）据此行动。
-                  图源：David Ha &amp; Jürgen Schmidhuber,
-                  <a href="https://worldmodels.github.io/">World Models</a> (2018)，
-                  <a href="https://worldmodels.github.io/#reuse">CC BY 4.0</a>；本站将原 SVG 转为 PNG，未改动图中内容。
+                  <b>An architecture that defined an era.</b>
+                  V (Vision) compresses pixels into a latent code, M (Memory) predicts dynamics,
+                  and C (Controller) acts from that state. Source: David Ha &amp; Jürgen Schmidhuber,
+                  <a href="https://worldmodels.github.io/">World Models</a> (2018),
+                  <a href="https://worldmodels.github.io/#reuse">CC BY 4.0</a>.
+                  The original SVG was converted to PNG without altering its content.
                 </figcaption>
               </figure>
             </section>
@@ -769,82 +777,82 @@
             <section class="era-panel" data-era-panel="now" hidden>
               <div class="era-summary">
                 <p class="mini-label">NOW · FOUR PARALLEL ROUTES</p>
-                <h3>“World Model”已经不是一种固定架构。</h3>
+                <h3>“World model” no longer denotes one architecture.</h3>
                 <p>
-                  当前前沿同时沿着 latent control、predictive representation、generative simulation
-                  与 world-action unification 推进。它们共享“预测未来”的目标，却面向不同输出和用途。
+                  The frontier now spans latent control, predictive representation, generative
+                  simulation, and world-action models. These routes predict futures for different outputs and uses.
                 </p>
               </div>
               <div class="now-grid">
                 <article>
                   <span class="route-index">A</span>
                   <p class="route-label latent-route">LATENT CONTROL</p>
-                  <h3>为行动而想象</h3>
-                  <p>在紧凑状态中 rollout，预测 reward 或 value，让 planning 与 policy 学习更高效。</p>
+                  <h3>Imagine for control</h3>
+                  <p>Roll out compact latent states and predict reward or value for efficient planning and policy learning.</p>
                   <div><b>PlaNet</b><b>Dreamer</b><b>MuZero</b></div>
                 </article>
                 <article>
                   <span class="route-index">B</span>
                   <p class="route-label jepa-route">PREDICTIVE REPRESENTATION</p>
-                  <h3>预测重要结构</h3>
-                  <p>舍弃不可预测细节，用无标签观察学习语义、运动与物理状态的抽象表示。</p>
+                  <h3>Predict useful structure</h3>
+                  <p>Learn semantic, motion, and physical abstractions from unlabeled observations without modeling every detail.</p>
                   <div><b>V-JEPA 2</b><b>V-JEPA 2.1</b><b>VL-JEPA</b></div>
                 </article>
                 <article>
                   <span class="route-index">C</span>
                   <p class="route-label gen-route">GENERATIVE SIMULATION</p>
-                  <h3>生成可进入的世界</h3>
-                  <p>通过视频生成和隐动作学习，产生可视、可控制、可用于 agent 训练的环境。</p>
+                  <h3>Generate interactive worlds</h3>
+                  <p>Combine video generation and latent actions to create visible, controllable environments for agent learning.</p>
                   <div><b>Genie 3</b><b>GAIA</b><b>Cosmos</b><b>Sora</b></div>
                 </article>
                 <article>
                   <span class="route-index">D</span>
                   <p class="route-label action-route">WORLD-ACTION MODEL</p>
-                  <h3>把模拟接回行动</h3>
-                  <p>同一模型开始联合预测 future state、action chunk 与 value，形成闭环控制。</p>
+                  <h3>Reconnect simulation to action</h3>
+                  <p>Jointly predict future state, action chunks, and value to close the control loop.</p>
                   <div><b>V-JEPA 2-AC</b><b>LeWM</b><b>Cosmos Policy</b><b>DreamZero</b></div>
                 </article>
               </div>
               <div class="current-snapshot">
-                <div><strong>24 fps · 720p</strong><span>Genie 3 的实时交互世界</span></div>
-                <div><strong>1M+ hours</strong><span>V-JEPA 2 的视频预训练规模</span></div>
-                <div><strong>reason + generate + act</strong><span>Cosmos 3 的多模态统一方向</span></div>
+                <div><strong>24 fps · 720p</strong><span>Genie 3 real-time interactive worlds</span></div>
+                <div><strong>1M+ hours</strong><span>V-JEPA 2 video pretraining scale</span></div>
+                <div><strong>reason + generate + act</strong><span>Cosmos 3 multimodal direction</span></div>
               </div>
             </section>
 
             <section class="era-panel" data-era-panel="future" hidden>
               <div class="era-summary">
                 <p class="mini-label">FUTURE · RESEARCH DIRECTIONS, NOT PROMISES</p>
-                <h3>未来的门槛不是“更像视频”，而是“更像一个可靠的世界”。</h3>
+                <h3>The next threshold is not better video. It is a more reliable model of the world.</h3>
                 <p>
-                  以下方向来自论文作者提出的研究议程，以及对当前系统限制的审慎推断；
-                  它们并不是已经实现的产品能力。
+                  These directions synthesize stated research agendas with cautious inferences
+                  from current limitations. They are open problems, not delivered product capabilities.
                 </p>
               </div>
               <div class="future-grid">
                 <article>
                   <span>01</span><h3>Hierarchy</h3>
-                  <p>低层预测毫秒级接触与纹理，高层预测分钟、小时尺度的目标与子计划。</p>
+                  <p>Model millisecond contact dynamics at low levels and goals or subplans over minutes and hours at higher levels.</p>
                 </article>
                 <article>
                   <span>02</span><h3>Multisensory state</h3>
-                  <p>融合视觉、音频、触觉、本体感觉和语言，而非把世界等同于 RGB 视频。</p>
+                  <p>Integrate vision, audio, touch, proprioception, and language instead of treating the world as RGB video.</p>
                 </article>
                 <article>
                   <span>03</span><h3>Condition → intervention</h3>
-                  <p>区分动作相关性与动作效应，并检验状态充分性、动作覆盖及潜在混杂。</p>
+                  <p>Separate action correlation from action effect, testing state sufficiency, action coverage, and latent confounding.</p>
                 </article>
                 <article>
                   <span>04</span><h3>Multiple futures</h3>
-                  <p>显式表达不确定性和多个可能后续，避免规划器对单一路径过度自信。</p>
+                  <p>Represent uncertainty and multiple plausible futures so planners do not overcommit to one trajectory.</p>
                 </article>
                 <article>
                   <span>05</span><h3>Persistent memory</h3>
-                  <p>保持对象身份、三维结构与长期任务状态，而不只依赖更长的 token window。</p>
+                  <p>Maintain object identity, 3D structure, and task state instead of relying only on longer token windows.</p>
                 </article>
                 <article>
                   <span>06</span><h3>Safe closed loop</h3>
-                  <p>评价从视觉质量转向动作条件一致性、反事实测试、校准、恢复能力与安全约束。</p>
+                  <p>Shift evaluation toward action consistency, counterfactual tests, calibration, recovery, and safety constraints.</p>
                 </article>
               </div>
             </section>
@@ -857,20 +865,20 @@
           <header class="section-heading split light-heading reveal">
             <div>
               <p class="section-tag">06 · REALITY CHECK</p>
-              <h2>一个可信的 World Model，<br />必须知道自己<strong>不知道</strong>。</h2>
+              <h2>A trustworthy world model<br />must represent what it <strong>does not know</strong>.</h2>
             </div>
             <p>
-              当模型接入真实行动，漂亮的 rollout 只是起点。规划器会放大所有隐藏的模型偏差，
-              甚至主动寻找并利用模拟器的漏洞。
+              Once predictions drive real actions, a plausible rollout is only a starting point.
+              Planning amplifies hidden model bias and may actively exploit simulator errors.
             </p>
           </header>
           <div class="reality-grid reveal">
-            <article><span>01</span><h3>Realistic ≠ correct</h3><p>看起来真实，不代表干预结果符合物理或因果。</p></article>
-            <article><span>02</span><h3>One future ≠ the future</h3><p>真实环境通常存在多个合理后续，而非唯一答案。</p></article>
-            <article><span>03</span><h3>Errors compound</h3><p>一步很小的偏差，会在长时间 rollout 中不断累积。</p></article>
-            <article><span>04</span><h3>Agents exploit flaws</h3><p>policy 可能利用模型漏洞，而不是学到现实中有效的行为。</p></article>
-            <article><span>05</span><h3>Embodiment matters</h3><p>同一视觉动作，对不同机器人、工具和身体未必可执行。</p></article>
-            <article><span>06</span><h3>Safety needs uncertainty</h3><p>行动前要判断“模型何时不可靠”，而不只选择最高预测回报。</p></article>
+            <article><span>01</span><h3>Realistic ≠ correct</h3><p>Photorealism does not establish physically or causally valid intervention outcomes.</p></article>
+            <article><span>02</span><h3>One future ≠ the future</h3><p>Real environments usually admit several plausible continuations rather than one answer.</p></article>
+            <article><span>03</span><h3>Errors compound</h3><p>Small one-step errors accumulate across long rollouts and can move the model off distribution.</p></article>
+            <article><span>04</span><h3>Agents exploit flaws</h3><p>A policy may exploit model errors instead of learning behavior that transfers to reality.</p></article>
+            <article><span>05</span><h3>Embodiment matters</h3><p>The same visual action may be infeasible for a different robot, tool, or body.</p></article>
+            <article><span>06</span><h3>Safety needs uncertainty</h3><p>A system must detect when its model is unreliable, not merely maximize predicted return.</p></article>
           </div>
         </div>
       </section>
@@ -880,11 +888,11 @@
           <header class="section-heading split reveal">
             <div>
               <p class="section-tag">07 · A SURGICAL AI LENS</p>
-              <h2>为什么 JEPA 对手术视频<br />尤其值得关注？</h2>
+              <h2>Why is JEPA especially relevant<br />to surgical video?</h2>
             </div>
             <p>
-              手术视频数量庞大、标注昂贵、动态复杂，而且充满反光、烟雾、遮挡与非刚性形变。
-              这恰好检验了“预测重要结构，而非还原每个像素”的价值与风险。
+              Surgical video is abundant but expensive to annotate. Its dynamics include
+              specular highlights, smoke, occlusion, and non-rigid deformation, making it a demanding test of predictive abstraction.
             </p>
           </header>
 
@@ -899,10 +907,10 @@
             </div>
             <div>
               <p class="mini-label">THE OPPORTUNITY</p>
-              <h3>大量观察数据可以先教模型“手术如何展开”，少量交互数据再教它“动作会带来什么”。</h3>
+              <h3>Passive video can teach how procedures unfold; limited interaction data can then teach the consequences of action.</h3>
               <p>
-                这与 V-JEPA 2 的两阶段路径相呼应：先从大规模 action-free 视频学习状态表征，
-                再以少量带动作轨迹训练 action-conditioned predictor。
+                This mirrors the two-stage V-JEPA 2 recipe: learn state representations from
+                large-scale action-free video, then fit an action-conditioned predictor on smaller action datasets.
               </p>
             </div>
           </div>
@@ -911,9 +919,10 @@
             <article>
               <span class="surgery-number">01</span>
               <p class="mini-label">WHY IT FITS</p>
-              <h3>无标签预训练</h3>
+              <h3>Self-supervised pretraining</h3>
               <p>
-                手术阶段、器械动作和组织状态的逐帧标注非常昂贵。JEPA 可先利用原始视频学习通用时空表征。
+                Frame-level labels for procedure phase, instrument motion, and tissue state are
+                costly. JEPA can first learn transferable spatiotemporal representations from raw video.
               </p>
               <ul>
                 <li>procedure phase &amp; workflow</li>
@@ -924,26 +933,26 @@
             <article>
               <span class="surgery-number">02</span>
               <p class="mini-label">EARLY EVIDENCE</p>
-              <h3>领域基础模型</h3>
+              <h3>Domain foundation models</h3>
               <p>
-                JHU-VPT(JEPA) 在 2,591 段多中心白内障手术视频上进行自监督预训练，并评估步骤识别、
-                反馈与技能分析。
+                JHU-VPT(JEPA) used self-supervised pretraining on 2,591 multicenter cataract
+                surgery videos, then evaluated step recognition, feedback, and skill analysis.
               </p>
               <a href="https://openreview.net/forum?id=QbBPeAIdrk">MIDL 2025 project ↗</a>
             </article>
             <article class="caution-card">
               <span class="surgery-number">03</span>
               <p class="mini-label">THE CLINICAL CAUTION</p>
-              <h3>“不可预测”不等于“不重要”</h3>
+              <h3>Unpredictable does not mean unimportant</h3>
               <p>
-                突发出血、罕见损伤或细微组织变化可能难以预测，却高度关键。
-                过度抽象的 latent objective 可能恰好忽略临床风险信号。
+                Sudden bleeding, rare injury, or subtle tissue change may be difficult to predict
+                but clinically critical. An overly abstract latent objective may suppress the very signal that marks risk.
               </p>
               <b>Clinical salience must be evaluated explicitly.</b>
             </article>
           </div>
 
-          <div class="surgery-path reveal" aria-label="从手术视频到手术世界模型的研究路径" translate="no">
+          <div class="surgery-path reveal" aria-label="Research path from surgical video to an actionable surgical world model">
             <div><span>01</span><b>Unlabeled video</b><small>passive observation</small></div>
             <i>→</i>
             <div><span>02</span><b>JEPA pretraining</b><small>latent surgical state</small></div>
@@ -955,8 +964,9 @@
             <div><span>05</span><b>Assisted planning</b><small>uncertainty + safety</small></div>
           </div>
           <p class="surgery-disclaimer reveal">
-            这是一条研究路线图，而非临床部署声明。真实系统仍需患者级外部验证、失败检测、
-            不确定性校准、人机权限边界与监管审查。
+            This is a research roadmap, not a clinical deployment claim. A real system would
+            still require patient-level external validation, failure detection, uncertainty calibration,
+            explicit human oversight, and regulatory review.
           </p>
         </div>
       </section>
@@ -965,10 +975,10 @@
         <div class="shell">
           <header class="section-heading centered reveal">
             <p class="section-tag">08 · PRIMARY READING</p>
-            <h2>沿着原始论文继续读。</h2>
+            <h2>Continue with the primary literature.</h2>
             <p>
-              本页优先使用论文、作者项目页与官方实验室材料。模型名称、年份和能力陈述更新至
-              2026 年 7 月 30 日。
+              This explainer prioritizes papers, author project pages, and official laboratory
+              material. Model names, dates, and capability claims were checked through 30 July 2026.
             </p>
           </header>
 
@@ -1056,10 +1066,10 @@
           <div class="source-note reveal">
             <div>
               <p class="mini-label">LOCAL RESEARCH BUNDLE</p>
-              <h3>来源记录也保存在项目目录中。</h3>
+              <h3>The research record is included with the project.</h3>
               <p>
-                完整的结构化链接、措辞注意事项、素材许可与生成图 prompt 可在
-                <code>sources/</code> 和 <code>ATTRIBUTIONS.md</code> 中查看。
+                Structured references, wording cautions, asset licences, and the image-generation
+                prompt are available in <code>sources/</code> and <code>ATTRIBUTIONS.md</code>.
               </p>
             </div>
             <div class="source-links">
@@ -1086,7 +1096,7 @@
         </div>
         <div class="footer-meta">
           <span>Static HTML · No backend</span>
-          <span>Chinese text · English terminology</span>
+          <span>English text · Controlled terminology</span>
           <span>Last fact check · 2026-07-30</span>
         </div>
         <a class="back-top" href="#top">Back to top ↑</a>
