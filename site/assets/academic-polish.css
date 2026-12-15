@@ -1,0 +1,255 @@
+/* Shared Academic Project Page Polish
+ * Harmonizes typographic hierarchy (restrained scale: 13.5px floor to 34px H1 ceiling)
+ * and classic scholarly presentation across all RenLab project homepages.
+ */
+
+:root {
+  --acad-ink: #111827;
+  --acad-body: #334155;
+  --acad-muted: #475569;
+  --acad-accent: #1757a6;
+  --acad-accent-soft: #eef4fc;
+  --acad-border: #e2e8f0;
+  --acad-surface: #f8fafc;
+}
+
+/* Base readable academic body */
+body {
+  font-size: 16px !important;
+  line-height: 1.68 !important;
+  color: var(--acad-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keep content widths scholarly and comfortable */
+.shell,
+.container,
+.page-width {
+  max-width: 1020px !important;
+}
+
+/* Clean, restrained sticky navigation */
+.site-header,
+.topbar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--acad-border) !important;
+}
+
+.site-header a,
+.topbar a,
+.site-nav a,
+.topbar nav a {
+  font-size: 14.5px !important;
+}
+
+.brand,
+.wordmark {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Remove distracting SaaS background glows & floating marketing badges */
+.hero-glow,
+.oral-card,
+.floating-label {
+  display: none !important;
+}
+
+/* Balanced Hero spacing & academic typography */
+.hero {
+  padding-top: 44px !important;
+  padding-bottom: 36px !important;
+}
+
+.hero h1,
+main h1 {
+  font-size: clamp(26px, 2.8vw, 34px) !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.02em !important;
+  font-weight: 700 !important;
+  color: var(--acad-ink) !important;
+  margin-top: 10px !important;
+  margin-bottom: 14px !important;
+}
+
+.hero .paper-title,
+.hero .hero-summary,
+.hero .hero-deck {
+  font-size: 16.5px !important;
+  line-height: 1.62 !important;
+  color: var(--acad-body) !important;
+  max-width: 78ch;
+}
+
+/* Venue, eyebrow, kicker, section tags — no tiny 9–12px micro-text */
+.eyebrow,
+.venue-line,
+.venue-line span,
+.kicker,
+.section-tag,
+.section-overline,
+.card-index,
+.author-note,
+.affiliation,
+.affiliations,
+.affiliation-line,
+figcaption,
+small {
+  font-size: 13.8px !important;
+  line-height: 1.55 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.authors,
+.authors span,
+.authors a {
+  font-size: 15.5px !important;
+  line-height: 1.65 !important;
+  color: var(--acad-ink);
+}
+
+.authors strong.me {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Restrained Section Headings (H2 / H3) — eliminate 50–76px billboard titles */
+section {
+  padding-top: 46px !important;
+  padding-bottom: 46px !important;
+}
+
+section h2,
+.section h2,
+.section-heading h2,
+.section-intro h2,
+.hero-demo h2 {
+  font-size: clamp(21px, 2.1vw, 26px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.015em !important;
+  font-weight: 700 !important;
+  color: var(--acad-ink) !important;
+  margin-bottom: 12px !important;
+}
+
+section h3,
+.section h3,
+article h3 {
+  font-size: 18px !important;
+  line-height: 1.38 !important;
+  font-weight: 650 !important;
+  color: var(--acad-ink) !important;
+}
+
+section h4,
+article h4 {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  font-weight: 650 !important;
+}
+
+/* Body copy, lists, cards, tables — unified readable range */
+section p,
+section li,
+.section p,
+.section li,
+.challenge-card p,
+.paper-meta p {
+  font-size: 15.5px !important;
+  line-height: 1.68 !important;
+}
+
+table,
+th,
+td {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+/* Restrained stat numbers (prevent 56–62px giant digits) */
+.fact-strip strong,
+.metric-value,
+.stat-number,
+.stat-value,
+.kpi strong,
+.big-number {
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+}
+
+.fact-strip span,
+.metric-label,
+.stat-label {
+  font-size: 13.5px !important;
+}
+
+/* Crisp academic action buttons (Nerfies / CVPR project page style) */
+.hero-actions .button,
+.link-row .project-link,
+.quick-links a {
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+  padding: 8px 15px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.quick-links {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+
+.quick-links a {
+  border: 1px solid var(--acad-border) !important;
+  background: #ffffff !important;
+  color: var(--acad-ink) !important;
+  text-decoration: none !important;
+}
+
+.quick-links a:hover {
+  border-color: var(--acad-accent) !important;
+  color: var(--acad-accent) !important;
+  background: var(--acad-accent-soft) !important;
+}
+
+/* Code / BibTeX blocks */
+pre,
+code {
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+}
+
+/* Crisp figure frames */
+.visual-window,
+.hero-visual img,
+figure img,
+figure video {
+  border-radius: 10px !important;
+}
+
+/* Footer */
+footer,
+footer p,
+footer a {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+@media (max-width: 720px) {
+  .hero h1,
+  main h1 {
+    font-size: 24px !important;
+  }
+  section h2,
+  .section h2 {
+    font-size: 20px !important;
+  }
+  section {
+    padding-top: 34px !important;
+    padding-bottom: 34px !important;
+  }
+}
