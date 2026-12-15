@@ -31,6 +31,8 @@ body {
 /* Clean, restrained sticky navigation */
 .site-header,
 .topbar {
+  position: sticky !important;
+  top: 0 !important;
   background: rgba(255, 255, 255, 0.94) !important;
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--acad-border) !important;
@@ -59,6 +61,7 @@ body {
 
 /* Balanced Hero spacing & academic typography */
 .hero {
+  min-height: auto !important;
   padding-top: 44px !important;
   padding-bottom: 36px !important;
 }
