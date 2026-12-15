@@ -83,7 +83,6 @@ main h1 {
   font-size: 16.5px !important;
   line-height: 1.62 !important;
   color: var(--acad-body) !important;
-  max-width: 78ch;
 }
 
 /* Venue, eyebrow, kicker, section tags — no tiny 9–12px micro-text */

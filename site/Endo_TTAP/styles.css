@@ -113,7 +113,7 @@ a:hover { text-decoration: underline; }
 .section-band.alt { background: var(--surface); }
 .section-overline { font-size: 13.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
 .section-band h2 { font-family: var(--font-serif); font-size: clamp(21px, 2.2vw, 26px); line-height: 1.3; color: var(--ink); margin: 0 0 14px; }
-.section-lead { font-size: 15.8px; color: var(--body); max-width: 78ch; margin: 0 0 22px; }
+.section-lead { font-size: 15.8px; color: var(--body); margin: 0 0 22px; }
 
 .figure-card { margin: 0; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
 .figure-card img { width: 100%; height: auto; display: block; }
