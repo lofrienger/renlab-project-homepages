@@ -1,236 +1,162 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="VL-SurgPT is a large-scale vision-language dataset and benchmark for robust context-aware surgical point tracking."
+      content="VL-SurgPT: The first vision-language multimodal dataset and benchmark for robust context-aware surgical point tracking of tissue and instruments (AAAI 2026 Oral)."
     />
-    <meta name="theme-color" content="#ffffff" />
-    <title>VL-SurgPT · AAAI 2026 Oral</title>
+    <title>VL-SurgPT — Bridging Vision and Language for Surgical Point Tracking</title>
     <link rel="icon" href="public/assets/images/icon.png" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="../assets/academic-polish.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261215" />
+    <script src="script.js?v=20261215" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <header class="site-header" data-header>
-      <div class="shell nav-wrap">
-        <a class="brand" href="#top" aria-label="VL-SurgPT home">
-          <span class="brand-mark" aria-hidden="true">
-            <i></i><i></i><i></i>
-          </span>
-          <span>VL-SurgPT</span>
-        </a>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
-          <span></span><span></span>
-          <span class="sr-only">Open navigation</span>
-        </button>
-        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
-          <a href="#why">Why</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="wordmark" href="#top">VL-SurgPT</a>
+        <nav aria-label="Primary navigation">
+          <a href="#abstract">Abstract</a>
           <a href="#dataset">Dataset</a>
           <a href="#method">Method</a>
           <a href="#results">Results</a>
-          <a href="#resources">Resources</a>
+          <a href="#citation">Citation</a>
         </nav>
+        <a class="topbar-link" href="https://github.com/SzuPc/VL-SurgPT-code" target="_blank" rel="noreferrer">
+          GitHub ↗
+        </a>
       </div>
     </header>
 
-    <main id="main">
-      <section id="top" class="hero">
-        <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
-        <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
-        <div class="shell hero-grid">
-          <div class="hero-copy reveal">
-            <div class="eyebrow"><span></span> AAAI 2026 · Oral Presentation</div>
-            <h1>
-              VL-SurgPT: Bridging Vision and Language for Robust Context-Aware Surgical Point Tracking
-            </h1>
-            <p class="hero-summary">
-              The <strong>first</strong> vision-language multimodal dataset and benchmark for surgical point tracking of tissue and instruments, pairing trajectories with semantic state descriptions such as <i>pulled</i>, <i>reflected</i>, and <i>occluded</i> for context-aware tracking.
-            </p>
-            <div class="hero-actions">
-              <a class="button primary" href="https://ojs.aaai.org/index.php/AAAI/article/view/38383">
-                Paper (AAAI) <span aria-hidden="true">↗</span>
-              </a>
-              <a class="button secondary" href="#demo">Watch tracking</a>
-            </div>
-            <div class="quick-links" aria-label="Project links">
-              <a href="paper.pdf">PDF</a>
-              <a href="https://arxiv.org/abs/2511.12026">arXiv</a>
-              <a href="https://github.com/SzuPc/VL-SurgPT-code">Code</a>
-              <a href="https://github.com/SzuPc/VL-SurgPT-Dataset">Dataset</a>
-            </div>
-          </div>
-
-          <div class="hero-visual reveal">
-            <div class="visual-window">
-              <img
-                src="public/assets/images/hero-frame.jpg"
-                alt="Four surgical scenes with tracked tissue points and semantic status labels"
-              />
-              <div class="window-bar">
-                <span></span><span></span><span></span>
-                <b>semantic tracking view</b>
-              </div>
-              <div class="floating-label label-a">
-                <span class="point"></span>
-                Point 03 · Pulled
-              </div>
-              <div class="floating-label label-b">
-                <span class="point"></span>
-                Point 07 · Clear view
-              </div>
-            </div>
-            <div class="oral-card">
-              <span>AAAI-26</span>
-              <strong>ORAL</strong>
-              <small>Computer Vision 18</small>
-            </div>
-          </div>
+    <main id="top">
+      <section class="hero page-width">
+        <div class="venue-line">
+          <span>AAAI Conference on Artificial Intelligence (AAAI) 2026 · Oral Presentation</span>
         </div>
 
-        <div class="shell paper-meta reveal">
-          <p class="authors">
-            Rulin Zhou<sup>*</sup>, Wenlong He<sup>*</sup>, <strong class="me">An Wang<sup>*</sup></strong>, Jianhang Zhang,
-            Xuanhui Zeng, Xi Zhang, Chaowei Zhu, Haijun Hu<sup>†</sup>, Hongliang Ren<sup>†</sup>
-          </p>
-          <p class="affiliations">
-            The Chinese University of Hong Kong · Shenzhen People’s Hospital · The University of
-            Hong Kong · Shenzhen University · CUHK Shenzhen Research Institute
-          </p>
-          <p class="author-note"><sup>*</sup> Equal contribution &nbsp; <sup>†</sup> Corresponding authors</p>
+        <h1>
+          Bridging Vision and Language for Robust Context-Aware Surgical Point Tracking: The VL-SurgPT Dataset and Benchmark
+        </h1>
+
+        <div class="authors" aria-label="Paper authors">
+          <span>Rulin Zhou<sup>*</sup></span>
+          <span>Wenlong He<sup>*</sup></span>
+          <span><strong class="me">An Wang<sup>*</sup></strong></span>
+          <span>Jianhang Zhang</span>
+          <span>Xuanhui Zeng</span>
+          <span>Xi Zhang</span>
+          <span>Chaowei Zhu</span>
+          <span>Haijun Hu<sup>†</sup></span>
+          <a href="http://www.labren.org/mm/" target="_blank" rel="noreferrer">Hongliang Ren<sup>†</sup></a>
+        </div>
+        <p class="author-note">
+          <sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding authors
+        </p>
+        <p class="affiliation-line">
+          The Chinese University of Hong Kong · Shenzhen People’s Hospital · The University of Hong Kong · Shenzhen University · CUHK Shenzhen Research Institute
+        </p>
+
+        <div class="link-row">
+          <a class="project-link project-link-primary" href="paper.pdf" target="_blank" rel="noreferrer">
+            <span class="link-icon">PDF</span> Paper
+          </a>
+          <a class="project-link" href="https://ojs.aaai.org/index.php/AAAI/article/view/38383" target="_blank" rel="noreferrer">
+            <span class="link-icon">AAAI</span> Proceedings
+          </a>
+          <a class="project-link" href="https://arxiv.org/abs/2511.12026" target="_blank" rel="noreferrer">
+            <span class="link-icon">α</span> arXiv
+          </a>
+          <a class="project-link" href="https://github.com/SzuPc/VL-SurgPT-code" target="_blank" rel="noreferrer">
+            <span class="link-icon">&lt;/&gt;</span> Code
+          </a>
+          <a class="project-link" href="https://github.com/SzuPc/VL-SurgPT-Dataset" target="_blank" rel="noreferrer">
+            <span class="link-icon">DATA</span> Dataset
+          </a>
+          <a class="project-link" href="#citation">
+            <span class="link-icon">CITE</span> BibTeX
+          </a>
         </div>
       </section>
 
-      <section id="why" class="section problem-section">
-        <div class="shell">
-          <div class="section-heading centered reveal">
-            <p class="section-tag">01 · THE PROBLEM</p>
-            <h2>The same point can look completely different one second later.</h2>
-            <p>
-              Surgical scenes break the assumptions of ordinary tracking. Tissue bends, tools
-              cover targets, the camera moves, wet surfaces reflect light, and cautery fills the
-              view with smoke.
-            </p>
-          </div>
+      <div class="page-width teaser-wrap">
+        <figure class="figure-card">
+          <img
+            src="public/assets/images/hero-frame.jpg"
+            alt="Surgical scenes with tracked tissue points and semantic status labels"
+          />
+          <figcaption>
+            <strong>Overview:</strong> VL-SurgPT introduces the <strong>first</strong> vision-language multimodal dataset and benchmark for surgical point tracking of tissue and instruments, pairing spatial trajectories with semantic visual states (e.g., <em>clear view</em>, <em>pulled</em>, <em>reflected</em>, <em>occluded</em>, <em>smoke obscuration</em>).
+          </figcaption>
+        </figure>
+      </div>
 
-          <div class="challenge-grid">
-            <article class="challenge-card reveal">
-              <span class="challenge-number">01</span>
-              <div class="challenge-glyph deformation" aria-hidden="true"></div>
-              <h3>Tissue deformation</h3>
-              <p>A physical point moves on a non-rigid surface with no stable shape.</p>
+      <section id="abstract" class="section-band alt">
+        <div class="page-width">
+          <p class="section-overline">Abstract &amp; Motivation</p>
+          <h2>Why Surgical Point Tracking Needs Semantic Context</h2>
+          <p class="section-lead">
+            Point tracking in endoscopic surgery faces severe non-rigid tissue deformation, instrument occlusion, camera jitter, specular reflections, and cauterization smoke. Purely geometric coordinate trackers often lose targets when visual appearance abruptly changes. <strong>VL-SurgPT</strong> bridges vision and language by annotating each tracked point with both spatial coordinates and semantic visibility/condition descriptions, enabling context-aware tracking that understands <em>what</em> is happening to a target point.
+          </p>
+          <div class="card-grid-3">
+            <article class="info-card">
+              <h3>Non-Rigid Deformation &amp; Occlusion</h3>
+              <p>Soft tissue stretches dynamically while surgical tools frequently hide tracked landmarks as they keep moving underneath.</p>
             </article>
-            <article class="challenge-card reveal">
-              <span class="challenge-number">02</span>
-              <div class="challenge-glyph occlusion" aria-hidden="true"></div>
-              <h3>Instrument occlusion</h3>
-              <p>A tool can hide the target while the tissue continues moving underneath.</p>
+            <article class="info-card">
+              <h3>Adverse Optical Conditions</h3>
+              <p>Wet tissue reflections, rapid camera jitter, and cautery smoke degrade local appearance cues across consecutive frames.</p>
             </article>
-            <article class="challenge-card reveal">
-              <span class="challenge-number">03</span>
-              <div class="challenge-glyph jitter" aria-hidden="true"></div>
-              <h3>Camera jitter</h3>
-              <p>Rapid viewpoint changes create blur and misleading global motion.</p>
+            <article class="info-card">
+              <h3>Multimodal Supervision</h3>
+              <p>Pairing coordinates with point type and visual status descriptions gives trackers explicit semantic cues for handling ambiguity.</p>
             </article>
-            <article class="challenge-card reveal">
-              <span class="challenge-number">04</span>
-              <div class="challenge-glyph reflection" aria-hidden="true"></div>
-              <h3>Surface reflection</h3>
-              <p>Highlights move independently and resemble visual landmarks.</p>
-            </article>
-            <article class="challenge-card reveal">
-              <span class="challenge-number">05</span>
-              <div class="challenge-glyph smoke" aria-hidden="true"></div>
-              <h3>Cauterization smoke</h3>
-              <p>Contrast disappears as boundaries become hazy or temporarily invisible.</p>
-            </article>
-          </div>
-
-          <div class="insight-card reveal">
-            <div>
-              <span class="mini-label">The missing signal</span>
-              <h3>Coordinates tell us <em>where</em>. Language tells us <em>why</em>.</h3>
-            </div>
-            <div class="coordinate-demo" aria-label="Coordinate and language annotation example">
-              <div class="coordinate-frame">
-                <span class="tracked-point"></span>
-                <code>(688, 502)</code>
-              </div>
-              <span class="plus">+</span>
-              <div class="status-stack">
-                <span>TYPE · Tissue</span>
-                <strong>STATUS · Smoke obscuration</strong>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      <section id="dataset" class="section dataset-section">
-        <div class="shell">
-          <div class="section-heading split reveal">
-            <div>
-              <p class="section-tag">02 · THE DATASET</p>
-              <h2>VL-SurgPT adds semantic context to real in vivo motion.</h2>
-            </div>
-            <p>
-              Data were collected from da Vinci Xi robotic procedures. ICG fluorescence anchors
-              the ground truth; two clinicians then label intermediate frames at 1 fps with both
-              coordinates and point status.
-            </p>
+      <section id="dataset" class="section-band">
+        <div class="page-width">
+          <p class="section-overline">Dataset &amp; Benchmark</p>
+          <h2>The VL-SurgPT Multimodal Dataset</h2>
+          <p class="section-lead">
+            Collected from <em>in vivo</em> da Vinci Xi robotic procedures, VL-SurgPT anchors ground truth with ICG fluorescence and clinician-verified annotations at 1 fps, covering both deformable tissue points and surgical instrument keypoints across 9 visual status categories.
+          </p>
+
+          <div class="stat-grid">
+            <div class="stat-card"><strong>908</strong><span>In Vivo Clips</span></div>
+            <div class="stat-card"><strong>754</strong><span>Tissue Clips</span></div>
+            <div class="stat-card"><strong>154</strong><span>Instrument Clips</span></div>
+            <div class="stat-card"><strong>17,171</strong><span>Tissue Points</span></div>
+            <div class="stat-card"><strong>9</strong><span>Visual States</span></div>
+            <div class="stat-card"><strong>8</strong><span>Baselines</span></div>
           </div>
 
-          <div class="stat-grid reveal">
-            <div><strong>908</strong><span>in vivo clips</span></div>
-            <div><strong>754</strong><span>tissue clips</span></div>
-            <div><strong>154</strong><span>instrument clips</span></div>
-            <div><strong>17,171</strong><span>visible tissue points</span></div>
-            <div><strong>9</strong><span>visual status labels</span></div>
-            <div><strong>8</strong><span>benchmark trackers</span></div>
-          </div>
-
-          <figure class="figure-card reveal" data-lightbox>
-            <button type="button" aria-label="Open the dataset figure at full size">
-              <img
-                src="public/assets/images/dataset.jpg"
-                alt="VL-SurgPT collection, annotation, point status, instrument, and scenario taxonomy"
-              />
-              <span>Click to enlarge</span>
-            </button>
+          <figure class="figure-card">
+            <img
+              src="public/assets/images/dataset.jpg"
+              alt="VL-SurgPT data collection, annotation workflow, point status, instrument, and scenario taxonomy"
+              loading="lazy"
+            />
             <figcaption>
-              <b>From surgery to synchronized multimodal labels.</b>
-              Fluorescent anchors, expert annotation, 9 point states, 7 instrument types, and 5
-              challenging tissue scenarios.
+              <strong>VL-SurgPT Taxonomy:</strong> Data collection with fluorescent anchors, clinical annotation workflow, 9 point status labels, 7 surgical instrument types, and 5 challenging intraoperative scenarios.
             </figcaption>
           </figure>
 
-          <div class="media-grid">
-            <article class="media-card reveal">
+          <div class="card-grid-2">
+            <article class="media-card">
               <div class="media-copy">
-                <p class="mini-label">ANNOTATION WORKFLOW</p>
-                <h3>Ground truth with clinical supervision</h3>
-                <p>
-                  ICG markers provide reliable endpoints. Clinicians use EVA to trace points and
-                  assign semantic labels through each clip.
-                </p>
+                <h3>Clinical Annotation Workflow</h3>
+                <p>ICG fluorescence anchors reliable endpoints while clinicians trace trajectories and assign semantic states.</p>
               </div>
               <video controls muted loop playsinline preload="metadata" poster="public/assets/images/dataset.jpg">
                 <source src="public/assets/media/annotation-workflow.mp4" type="video/mp4" />
               </video>
             </article>
-            <article class="media-card reveal">
+            <article class="media-card">
               <div class="media-copy">
-                <p class="mini-label">DATASET VIEW</p>
-                <h3>Every point carries a visual state</h3>
-                <p>
-                  The label travels with the point, describing whether it is clear, pulled,
-                  reflected, obscured, or outside the field of view.
-                </p>
+                <h3>Multimodal Dataset Visualization</h3>
+                <p>Synchronized trajectories and semantic states describing clear, pulled, reflected, occluded, or out-of-view points.</p>
               </div>
               <video controls muted loop playsinline preload="metadata" poster="public/assets/images/hero-frame.jpg">
                 <source src="public/assets/media/dataset-visualization.mp4" type="video/mp4" />
@@ -240,216 +166,132 @@
         </div>
       </section>
 
-      <section id="method" class="section method-section">
-        <div class="shell">
-          <div class="section-heading centered reveal">
-            <p class="section-tag">03 · THE METHOD</p>
-            <h2>TG-SurgPT turns predicted status into a tracking cue.</h2>
-            <p>
-              The method extends Track-On with an attribute prediction head and cross-modal
-              attention. At inference time, it predicts its own semantic labels—no manual text is
-              required.
-            </p>
-          </div>
+      <section id="method" class="section-band alt">
+        <div class="page-width">
+          <p class="section-overline">Method</p>
+          <h2>TG-SurgPT: Text-Guided Context-Aware Point Tracking</h2>
+          <p class="section-lead">
+            <strong>TG-SurgPT</strong> extends Track-On with an attribute prediction head and cross-modal text-vision attention. During training, ground-truth state descriptions supervise semantic representation learning; at inference time, the model predicts point attributes automatically without requiring manual text prompts.
+          </p>
 
-          <div class="method-steps reveal">
-            <article>
-              <span>1</span>
-              <div>
-                <p class="mini-label">SEE</p>
-                <h3>Track visual features</h3>
-                <p>Track-On extracts query, dense frame, and coarse matching features.</p>
-              </div>
+          <div class="card-grid-3">
+            <article class="info-card">
+              <h3>1. Visual Feature Extraction</h3>
+              <p>Extracts query features, dense frame representations, and coarse correspondence cues from surgical video sequences.</p>
             </article>
-            <i aria-hidden="true">→</i>
-            <article>
-              <span>2</span>
-              <div>
-                <p class="mini-label">DESCRIBE</p>
-                <h3>Predict point attributes</h3>
-                <p>A status head estimates point type and current visual condition.</p>
-              </div>
+            <article class="info-card">
+              <h3>2. Point Attribute Prediction</h3>
+              <p>A dedicated status head predicts point type and current intraoperative visual condition (e.g., smoke, reflection, occlusion).</p>
             </article>
-            <i aria-hidden="true">→</i>
-            <article>
-              <span>3</span>
-              <div>
-                <p class="mini-label">REFINE</p>
-                <h3>Guide the trajectory</h3>
-                <p>Text–vision attention produces an offset that corrects the initial position.</p>
-              </div>
+            <article class="info-card">
+              <h3>3. Cross-Modal Refinement</h3>
+              <p>CLIP-encoded semantic embeddings guide text-vision attention to refine predicted point coordinates under appearance shifts.</p>
             </article>
           </div>
 
-          <figure class="figure-card method-figure reveal" data-lightbox>
-            <button type="button" aria-label="Open the TG-SurgPT architecture at full size">
-              <img
-                src="public/assets/images/method-diagram.jpg"
-                alt="TG-SurgPT architecture with Track-On visual features, a CLIP text encoder, attribute prediction, and text-guided attention"
-              />
-              <span>Click to enlarge</span>
-            </button>
+          <figure class="figure-card">
+            <img
+              src="public/assets/images/method-diagram.jpg"
+              alt="TG-SurgPT architecture with visual encoder, CLIP text encoder, attribute prediction, and text-guided attention"
+              loading="lazy"
+            />
             <figcaption>
-              <b>Training:</b> ground-truth descriptions supervise semantic understanding.
-              <b>Inference:</b> predicted attributes automatically guide coordinate refinement.
+              <strong>TG-SurgPT Architecture:</strong> Training uses ground-truth semantic descriptions for supervision; inference self-predicts point attributes to guide coordinate refinement.
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <section id="results" class="section results-section">
-        <div class="shell">
-          <div class="section-heading split reveal">
-            <div>
-              <p class="section-tag">04 · THE RESULTS</p>
-              <h2>Semantic guidance improves both tissue and instrument tracking.</h2>
-            </div>
-            <p>
-              TG-SurgPT outperforms eight vision-only baselines across the reported benchmark
-              metrics while retaining practical processing speed.
-            </p>
-          </div>
+      <section id="results" class="section-band">
+        <div class="page-width">
+          <p class="section-overline">Experiments &amp; Qualitative Results</p>
+          <h2>Benchmark Performance on Tissue and Instrument Tracking</h2>
+          <p class="section-lead">
+            Evaluated against eight vision-only tracking baselines, TG-SurgPT achieves consistent gains across both tissue and instrument tracking metrics while maintaining real-time practical inference speed (9.72 fps).
+          </p>
 
-          <div class="result-grid reveal">
-            <article class="result-card featured">
-              <span>Tissue · Average Jaccard</span>
+          <div class="result-grid">
+            <div class="result-card featured">
+              <span class="metric-label">Tissue · Avg. Jaccard</span>
               <strong>62.88</strong>
-              <div class="comparison">
-                <i style="--from: 58.55%; --to: 62.88%"></i>
-                <b>+4.33</b> vs Track-On
-              </div>
-            </article>
-            <article class="result-card">
-              <span>Tissue · End Point Error</span>
-              <strong>11.02 <small>px</small></strong>
-              <div class="comparison down"><b>−2.77 px</b> vs Track-On</div>
-            </article>
-            <article class="result-card">
-              <span>Instrument · Average Jaccard</span>
+              <span class="metric-delta">+4.33 vs Track-On</span>
+            </div>
+            <div class="result-card">
+              <span class="metric-label">Tissue · EPE</span>
+              <strong>11.02 px</strong>
+              <span class="metric-delta">−2.77 px vs Track-On</span>
+            </div>
+            <div class="result-card">
+              <span class="metric-label">Instrument · Avg. Jaccard</span>
               <strong>49.52</strong>
-              <div class="comparison"><b>+2.55</b> vs Track-On</div>
-            </article>
-            <article class="result-card">
-              <span>Instrument · Occlusion Accuracy</span>
-              <strong>89.79</strong>
-              <div class="comparison"><b>+4.72</b> vs Track-On</div>
-            </article>
-            <article class="result-card speed">
-              <span>Inference speed</span>
-              <strong>9.72 <small>fps</small></strong>
-              <div class="comparison">accuracy without giving up practicality</div>
-            </article>
+              <span class="metric-delta">+2.55 vs Track-On</span>
+            </div>
+            <div class="result-card">
+              <span class="metric-label">Instrument · Occlusion Acc.</span>
+              <strong>89.79%</strong>
+              <span class="metric-delta">+4.72% vs Track-On</span>
+            </div>
+            <div class="result-card">
+              <span class="metric-label">Inference Speed</span>
+              <strong>9.72 fps</strong>
+              <span class="metric-delta">Practical runtime</span>
+            </div>
           </div>
 
-          <div id="demo" class="demo-block reveal">
-            <div class="demo-heading">
-              <div>
-                <p class="mini-label">QUALITATIVE TRACKING</p>
-                <h3>Follow the blue points.</h3>
-              </div>
+          <div id="demo" class="demo-box">
+            <div class="demo-header">
+              <h3>Qualitative Tracking Comparison</h3>
               <div class="segmented-control" role="group" aria-label="Choose tracking visualization">
-                <button class="active" type="button" data-demo="tissue" aria-pressed="true">Tissue</button>
-                <button type="button" data-demo="instrument" aria-pressed="false">Instrument</button>
+                <button class="active" type="button" data-demo="tissue" aria-pressed="true">Tissue Tracking</button>
+                <button type="button" data-demo="instrument" aria-pressed="false">Instrument Tracking</button>
               </div>
             </div>
-            <div class="demo-stage">
-              <video
-                data-demo-video
-                controls
-                muted
-                loop
-                playsinline
-                preload="metadata"
-                poster="public/assets/images/hero-frame.jpg"
-              >
-                <source src="public/assets/media/tissue-tracking.mp4" type="video/mp4" />
-              </video>
+            <video data-demo-video controls muted loop playsinline preload="metadata" poster="public/assets/images/hero-frame.jpg">
+              <source src="public/assets/media/tissue-tracking.mp4" type="video/mp4" />
+            </video>
+            <div class="demo-footer">
+              <span data-demo-caption>Tissue tracking across adverse surgical scenarios. TG-SurgPT (blue) maintains stable trajectories under occlusion, deformation, and smoke.</span>
               <div class="legend" aria-label="Tracking method color legend">
-                <span class="ours"><i></i>TG-SurgPT</span>
-                <span class="trackon"><i></i>Track-On</span>
-                <span class="mft"><i></i>MFT</span>
+                <span><i class="dot dot-blue"></i>TG-SurgPT</span>
+                <span><i class="dot dot-red"></i>Track-On</span>
+                <span><i class="dot dot-green"></i>MFT</span>
               </div>
             </div>
-            <p data-demo-caption>
-              Tissue tracking across adverse scenarios. TG-SurgPT is blue, Track-On is red, and
-              MFT is green.
-            </p>
           </div>
         </div>
       </section>
 
-      <section id="resources" class="section resources-section">
-        <div class="shell resources-grid">
-          <div class="resource-copy reveal">
-            <p class="section-tag">05 · RESOURCES</p>
-            <h2>Explore the paper, data sample, and project materials.</h2>
-            <p>
-              VL-SurgPT opens a path from purely geometric tracking toward context-aware surgical
-              perception. Use the links below to inspect the official paper and available data.
-            </p>
-            <div class="resource-links">
-              <a href="https://ojs.aaai.org/index.php/AAAI/article/view/38383">
-                <span>Official publication</span><b>AAAI Proceedings ↗</b>
-              </a>
-              <a href="https://arxiv.org/abs/2511.12026">
-                <span>Preprint</span><b>arXiv ↗</b>
-              </a>
-              <a href="https://github.com/SzuPc/VL-SurgPT-Dataset">
-                <span>Data sample</span><b>GitHub ↗</b>
-              </a>
-              <a href="https://github.com/polysulfone/EVA/">
-                <span>Annotation software</span><b>EVA ↗</b>
-              </a>
-            </div>
-          </div>
-
-          <aside class="citation-card reveal">
+      <section id="citation" class="section-band alt">
+        <div class="page-width">
+          <p class="section-overline">BibTeX</p>
+          <h2>Citation</h2>
+          <div class="citation-box">
             <div class="citation-top">
-              <span>CITATION</span>
+              <span>AAAI 2026 (Oral) · DOI: 10.1609/aaai.v40i16.38383</span>
               <button type="button" data-copy-citation>Copy BibTeX</button>
             </div>
-            <pre><code id="citation">@inproceedings{zhou2026vlsurgpt,
-  title     = {Bridging Vision and Language for Robust
-               Context-Aware Surgical Point Tracking:
-               The VL-SurgPT Dataset and Benchmark},
-  author    = {Zhou, Rulin and He, Wenlong and Wang, An
-               and Zhang, Jianhang and Zeng, Xuanhui
-               and Zhang, Xi and Zhu, Chaowei and
-               Hu, Haijun and Ren, Hongliang},
-  booktitle = {AAAI},
+            <pre><code id="citation-code">@inproceedings{zhou2026vlsurgpt,
+  title     = {Bridging Vision and Language for Robust Context-Aware Surgical Point Tracking: The VL-SurgPT Dataset and Benchmark},
+  author    = {Zhou, Rulin and He, Wenlong and Wang, An and Zhang, Jianhang and Zeng, Xuanhui and Zhang, Xi and Zhu, Chaowei and Hu, Haijun and Ren, Hongliang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
   year      = {2026},
   pages     = {13755--13763},
   doi       = {10.1609/aaai.v40i16.38383}
 }</code></pre>
-          </aside>
+          </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <div class="shell footer-grid">
-        <div>
-          <a class="brand" href="#top">
-            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>VL-SurgPT</span>
-          </a>
-          <p>Vision and language for robust surgical point tracking.</p>
-        </div>
-        <p>
-          AAAI 2026 · Oral ·
-          <a href="https://doi.org/10.1609/aaai.v40i16.38383">doi:10.1609/aaai.v40i16.38383</a>
-        </p>
-        <p class="credit">
-          Redesigned from the
-          <a href="https://szupc.github.io/VL_SurgPT/">original project page</a>.
-        </p>
+      <div class="page-width footer-inner">
+        <span>VL-SurgPT · AAAI 2026 Oral Presentation</span>
+        <span>
+          <a href="https://doi.org/10.1609/aaai.v40i16.38383" target="_blank" rel="noreferrer">doi:10.1609/aaai.v40i16.38383</a>
+          ·
+          <a href="https://github.com/polysulfone/EVA/" target="_blank" rel="noreferrer">EVA Annotation Tool</a>
+        </span>
       </div>
     </footer>
-
-    <dialog class="lightbox" aria-label="Expanded research figure">
-      <button class="lightbox-close" type="button" aria-label="Close expanded figure">×</button>
-      <img src="" alt="" />
-      <p></p>
-    </dialog>
   </body>
 </html>
