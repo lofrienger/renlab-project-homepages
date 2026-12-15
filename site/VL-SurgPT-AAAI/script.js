@@ -4,7 +4,7 @@ const demoCaption = document.querySelector("[data-demo-caption]");
 
 const demoSources = {
   tissue: {
-    src: "public/assets/media/tissue-tracking.mp4",
+    src: "public/assets/media/tissue-tracking.mp4?v=2",
     poster: "public/assets/images/hero-frame.jpg",
     caption:
       "Tissue tracking across adverse surgical scenarios. TG-SurgPT (blue) maintains stable trajectories under occlusion, deformation, and smoke.",
